@@ -51,7 +51,8 @@ export function Sidebar() {
   const isActive = (item: (typeof NAV)[number]) =>
     item.href === "/" ? pathname === "/" : (item.match ?? [item.href]).some((m) => pathname === m || pathname.startsWith(`${m}/`));
   return (
-    <aside className="flex w-full shrink-0 flex-col bg-slate-900 text-slate-100 md:sticky md:top-0 md:h-screen md:w-60">
+    <div className="w-full shrink-0 bg-slate-900 md:w-60">
+    <aside className="flex w-full flex-col text-slate-100 md:sticky md:top-0 md:h-screen">
       <div className="px-4 py-4">
         <Link href="/" className="block rounded">
           <span className="block text-base font-semibold tracking-tight text-white">USDE</span>
@@ -78,5 +79,6 @@ export function Sidebar() {
       </nav>
       <ConnectionStatus />
     </aside>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { RunSummary } from "@/lib/types";
-import { fmtDate } from "@/lib/format";
+import { fmtDateShort } from "@/lib/format";
 import { RunStatusBadge } from "./ui";
 
 export function RunsTable({ runs, caption }: { runs: RunSummary[]; caption: string }) {
@@ -32,10 +32,10 @@ export function RunsTable({ runs, caption }: { runs: RunSummary[]; caption: stri
               <td className="py-2 pr-3">
                 <RunStatusBadge status={r.status} />
               </td>
-              <td className="max-w-md py-2 pr-3 text-slate-700">
+              <td className="max-w-xs py-2 pr-3 text-slate-700">
                 <span className="line-clamp-2">{r.message || "—"}</span>
               </td>
-              <td className="whitespace-nowrap py-2 text-slate-600">{fmtDate(r.created_at)}</td>
+              <td className="whitespace-nowrap py-2 text-slate-600">{fmtDateShort(r.created_at)}</td>
             </tr>
           ))}
         </tbody>

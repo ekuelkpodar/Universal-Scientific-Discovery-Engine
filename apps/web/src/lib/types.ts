@@ -11,6 +11,10 @@ export interface Page<T> {
   offset: number;
   /** Number of items in this page (not the total). */
   count: number;
+  /** True when at least one more item exists after this page (API >= 0.1.1). */
+  has_more?: boolean;
+  /** Offset of the next page, or null on the last page (API >= 0.1.1). */
+  next_offset?: number | null;
 }
 
 export type ModuleStatus = "operational" | "experimental" | "partial" | "planned" | "unavailable";

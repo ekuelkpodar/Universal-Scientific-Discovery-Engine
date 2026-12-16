@@ -3,6 +3,20 @@
 All external integrations are optional, versioned and replaceable. The platform works with every one of them
 absent.
 
+## HTTP API `/api/v1` — version notes
+
+- **0.1.1** (additive, backwards compatible):
+  - list endpoints add `has_more` and `next_offset`; `count` remains the number of items on the page;
+  - `POST /workflow-runs/{id}/approve` accepts `resume: true` to continue the run in the background, and returns
+    422 when the node is not awaiting approval;
+  - resuming a run (`resume_run_id`) re-evaluates gates and the nodes skipped behind them, and asynchronous resumes
+    keep earlier approvals and node results;
+  - failed runs carry `failed: <error>` in `message`;
+  - report documents give `path` relative to the data directory;
+  - every timestamp carries a UTC offset;
+  - with no algorithm named, `network_discovery` on an edge-list dataset runs `link_prediction`. An explicitly
+    named association algorithm on an edge list is refused.
+
 ## UNDE — Universal Network Dynamics Engine (`usde-unde-adapter/1`)
 
 Source inspected: <https://github.com/ekuelkpodar/Network-Dynamics-Engine> (package `unde` 0.1.0). The adapter

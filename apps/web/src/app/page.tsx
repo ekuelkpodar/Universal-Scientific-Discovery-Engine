@@ -31,6 +31,7 @@ export default function DashboardPage() {
   const recent = useApi(() => api.runs({ limit: 8 }), []);
   const s = status.data;
   const noData = counts.data && counts.data.datasets.n === 0;
+  const noRuns = counts.data && counts.data.runs.n === 0;
 
   return (
     <>
@@ -40,10 +41,11 @@ export default function DashboardPage() {
       />
       {status.error ? <ErrorBox error={status.error} title="Cannot load system status" /> : null}
 
-      {noData ? (
+      {noRuns ? (
         <Card title="Getting started" className="mb-6 border-teal-300" id="getting-started">
           <p className="mb-3 text-sm text-slate-700">
-            No datasets exist yet, so there are no runs, claims or hypotheses either. Load a demo dataset below (or{" "}
+            {noData ? "No datasets exist yet, so there are no runs, claims or hypotheses either. " : "No discovery run has been made yet. "}
+            Load a demo dataset below (or{" "}
             <Link href="/datasets" className="text-teal-800 underline">
               upload your own
             </Link>

@@ -111,7 +111,8 @@ class JobManager:
             if token.cancelled and result.status not in (RunStatus.FAILED,):
                 result.status = RunStatus.CANCELLED
             self._update(run_id, status=result.status.value, progress=1.0, algorithm=result.algorithm,
-                         result=result.model_dump(mode="json"), message=result.summary[:500])
+                         result=result.model_dump(mode="json"),
+                         message=(result.summary or (f"failed: {result.error}" if result.error else ""))[:500])
             if on_done:
                 try:
                     on_done(result)

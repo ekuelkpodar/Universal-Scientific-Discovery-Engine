@@ -42,3 +42,11 @@ export function newIdempotencyKey(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
+
+export function fmtDateShort(v: string | null | undefined): string {
+  if (!v) return "—";
+  const iso = /[zZ]|[+-]\d\d:?\d\d$/.test(v) ? v : `${v}Z`;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return v;
+  return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}

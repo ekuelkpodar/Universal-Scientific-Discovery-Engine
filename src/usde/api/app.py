@@ -53,8 +53,14 @@ def _err(status: int, code: str, message: str, request_id: str | None, details: 
     return JSONResponse(body, status_code=status)
 
 
-def page(items: list[Any], limit: int, offset: int) -> dict[str, Any]:
-    return {"items": items, "limit": limit, "offset": offset, "count": len(items)}
+def page(fetch: Any, limit: int, offset: int) -> dict[str, Any]:
+    """Page envelope. ``fetch(limit, offset)`` is asked for one extra item so ``has_more`` is exact;
+    ``count`` is the number of items on this page, not a collection total."""
+    items = list(fetch(limit + 1, offset))
+    has_more = len(items) > limit
+    items = items[:limit]
+    return {"items": items, "limit": limit, "offset": offset, "count": len(items), "has_more": has_more,
+            "next_offset": offset + limit if has_more else None}
 
 
 # ---------------------------------------------------------------------- request bodies
@@ -81,6 +87,7 @@ class WorkflowExec(BaseModel):
 
 class Approval(BaseModel):
     node_id: str
+    resume: bool = False  # also resume the run in the background once approved
 
 
 class SimRun(BaseModel):
@@ -226,7 +233,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     # ------------------------------------------------------------------ projects
     @r.get("/projects")
     def projects(limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page(P().projects(limit, offset), limit, offset)
+        return page(lambda limit, offset: P().projects(limit, offset), limit, offset)
 
     @r.post("/projects", status_code=201)
     def create_project(body: ProjectIn, who: Principal = Depends(researcher)):
@@ -239,7 +246,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     # ------------------------------------------------------------------ datasets
     @r.get("/datasets")
     def datasets(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page([json.loads(d.model_dump_json()) for d in P().datasets.list(project_id, limit, offset)], limit, offset)
+        return page(lambda limit, offset: [json.loads(d.model_dump_json()) for d in P().datasets.list(project_id, limit, offset)], limit, offset)
 
     @r.post("/datasets", status_code=201)
     async def upload(file: UploadFile = File(...), name: str | None = Form(None), project_id: str = Form("default"),
@@ -321,7 +328,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     @r.get("/runs")
     def runs(project_id: str | None = None, status: str | None = None, limit: int = Lim, offset: int = Off,
              _: Principal = Depends(viewer)):
-        return page(P().jobs.list(project_id, limit, offset, status), limit, offset)
+        return page(lambda limit, offset: P().jobs.list(project_id, limit, offset, status), limit, offset)
 
     @r.get("/runs/{run_id}")
     def run(run_id: str, _: Principal = Depends(viewer)):
@@ -358,7 +365,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     # ------------------------------------------------------------------ claims, hypotheses, knowledge graph
     @r.get("/claims")
     def claims(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page(P().db.list_documents(P().kg.claim_kinds(), project_id, limit, offset), limit, offset)
+        return page(lambda limit, offset: P().db.list_documents(P().kg.claim_kinds(), project_id, limit, offset), limit, offset)
 
     @r.get("/claims/{claim_id}")
     def claim(claim_id: str, _: Principal = Depends(viewer)):
@@ -378,7 +385,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     def hypotheses(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
         from usde.knowledge.hypotheses import HypothesisStore
 
-        return page(HypothesisStore(P().db).list(project_id, limit, offset), limit, offset)
+        return page(lambda limit, offset: HypothesisStore(P().db).list(project_id, limit, offset), limit, offset)
 
     @r.get("/hypotheses/{hid}")
     def hypothesis(hid: str, _: Principal = Depends(viewer)):
@@ -417,7 +424,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
 
     @r.get("/workflows")
     def workflows(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page(P().db.list_documents("workflow", project_id, limit, offset), limit, offset)
+        return page(lambda limit, offset: P().db.list_documents("workflow", project_id, limit, offset), limit, offset)
 
     @r.post("/workflows", status_code=201)
     async def save_workflow(request: Request, who: Principal = Depends(researcher)):
@@ -464,16 +471,24 @@ def create_app(platform: Platform | None = None) -> FastAPI:
         p.db.audit("workflow.execute", wf_id, actor=who.name, dataset=body.dataset_id)
         if body.wait:
             return runner.execute(spec, body.dataset_id, seed=body.seed, resume_run_id=body.resume_run_id)
-        wf_run_id = body.resume_run_id or new_id("wfrun")
-        p.db.put_document(wf_run_id, "workflow_run", {"id": wf_run_id, "workflow_id": wf_id, "status": "queued", "nodes": {},
-                                                      "dataset_id": body.dataset_id}, project_id=spec.project_id)
+        if body.resume_run_id:
+            wf_run_id = body.resume_run_id
+            prev = p.db.get_document(wf_run_id, "workflow_run")
+            if prev is None:
+                raise NotFoundError(f"unknown workflow run {wf_run_id!r}")
+            queued = {k: v for k, v in prev.items() if not k.startswith("_")} | {"status": "queued"}
+        else:
+            wf_run_id = new_id("wfrun")
+            queued = {"id": wf_run_id, "workflow_id": wf_id, "workflow_name": spec.name, "status": "queued", "nodes": {},
+                      "approvals": {}, "dataset_id": body.dataset_id}
+        p.db.put_document(wf_run_id, "workflow_run", queued, project_id=spec.project_id)
         threading.Thread(target=lambda: runner.execute(spec, body.dataset_id, seed=body.seed, resume_run_id=body.resume_run_id,
                                                        wf_run_id=wf_run_id), daemon=True).start()
         return {"id": wf_run_id, "status": "queued"}
 
     @r.get("/workflow-runs")
     def workflow_runs(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page(P().db.list_documents("workflow_run", project_id, limit, offset), limit, offset)
+        return page(lambda limit, offset: P().db.list_documents("workflow_run", project_id, limit, offset), limit, offset)
 
     @r.get("/workflow-runs/{wf_run_id}")
     def workflow_run(wf_run_id: str, _: Principal = Depends(viewer)):
@@ -486,7 +501,14 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     def approve(wf_run_id: str, body: Approval, who: Principal = Depends(researcher)):
         from usde.workflows.engine import WorkflowRunner
 
-        return WorkflowRunner(P()).approve(wf_run_id, body.node_id, who.name)
+        runner = WorkflowRunner(P())
+        state = runner.approve(wf_run_id, body.node_id, who.name)
+        if body.resume:
+            spec = runner.get(state["workflow_id"])
+            state["status"] = "queued"
+            threading.Thread(target=lambda: runner.execute(spec, state["dataset_id"], resume_run_id=wf_run_id),
+                             daemon=True).start()
+        return state
 
     # ------------------------------------------------------------------ simulation, POM, UNDE
     @r.get("/simulations/models")
@@ -598,7 +620,7 @@ def create_app(platform: Platform | None = None) -> FastAPI:
 
     @r.get("/reports")
     def reports(project_id: str | None = None, limit: int = Lim, offset: int = Off, _: Principal = Depends(viewer)):
-        return page(P().db.list_documents("report", project_id, limit, offset), limit, offset)
+        return page(lambda limit, offset: P().db.list_documents("report", project_id, limit, offset), limit, offset)
 
     @r.get("/reports/{report_id}")
     def get_report(report_id: str, _: Principal = Depends(viewer)):

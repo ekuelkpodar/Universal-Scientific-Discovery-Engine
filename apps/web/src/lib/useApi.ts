@@ -72,3 +72,10 @@ function subscribeSettings(cb: () => void): () => void {
 export function useApiUrl(): string {
   return useSyncExternalStore(subscribeSettings, getApiUrl, () => "");
 }
+
+const noopSubscribe = () => () => undefined;
+
+/** False during server rendering and hydration, true afterwards (for browser-only state such as localStorage). */
+export function useIsClient(): boolean {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}

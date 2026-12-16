@@ -72,7 +72,7 @@ export default function ClaimDetailPage() {
           </Collapsible>
         </div>
         <div className="space-y-6">
-          <Card title="Change status" id="claim-status">
+          <Card title="Change status" id="claim-status-card">
             <StatusChangeForm
               idPrefix="claim"
               current={c.epistemic_status}

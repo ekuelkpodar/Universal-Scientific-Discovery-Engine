@@ -207,7 +207,8 @@ export const api = {
     request<WorkflowRun | { id: string; status: string }>(`/workflows/${enc(id)}/execute`, { json: body }),
   workflowRuns: (limit = 50, offset = 0) => request<Page<WorkflowRun>>("/workflow-runs", { query: { limit, offset } }),
   workflowRun: (id: string) => request<WorkflowRun>(`/workflow-runs/${enc(id)}`),
-  approveWorkflowNode: (id: string, nodeId: string) => request<WorkflowRun>(`/workflow-runs/${enc(id)}/approve`, { json: { node_id: nodeId } }),
+  approveWorkflowNode: (id: string, nodeId: string, resume = false) =>
+    request<WorkflowRun>(`/workflow-runs/${enc(id)}/approve`, { json: { node_id: nodeId, resume } }),
 
   simModels: () => request<{ items: SimModel[] }>("/simulations/models"),
   simModel: (id: string) => request<SimModel>(`/simulations/models/${enc(id)}`),

@@ -94,6 +94,11 @@ class WorkflowSpec(BaseModel):
         return yaml.safe_dump(self.model_dump(mode="json"), sort_keys=False)
 
 
+def _retryable_skip(node_state: dict[str, Any]) -> bool:
+    reason = str(node_state.get("reason", ""))
+    return reason.startswith("upstream not completed") or reason.startswith("workflow time budget") or reason.startswith("condition on")
+
+
 def template(name: str, *, target: str | None = None, time_variable: str | None = None) -> WorkflowSpec:
     """Built-in templates."""
     tv = [target] if target else []
@@ -133,7 +138,10 @@ class WorkflowRunner:
     def approve(self, wf_run_id: str, node_id: str, approver: str) -> dict[str, Any]:
         d = self.p.db.get_document(wf_run_id, "workflow_run")
         if d is None:
-            raise NotFoundError("unknown workflow run")
+            raise NotFoundError(f"unknown workflow run {wf_run_id!r}")
+        node_state = (d.get("nodes") or {}).get(node_id)
+        if node_state is None or node_state.get("status") != "awaiting_approval":
+            raise InputValidationError(f"node {node_id!r} of workflow run {wf_run_id!r} is not awaiting approval")
         approvals = d.setdefault("approvals", {})
         approvals[node_id] = {"by": approver, "at": utcnow().isoformat()}
         body = {k: v for k, v in d.items() if not k.startswith("_")}
@@ -147,8 +155,19 @@ class WorkflowRunner:
         desc = self.p.datasets.descriptor(dataset_id)
         nodes = {n.id: n for n in spec.nodes}
         if resume_run_id:
-            prev = self.p.db.get_document(resume_run_id, "workflow_run") or {}
+            prev = self.p.db.get_document(resume_run_id, "workflow_run")
+            if prev is None:
+                raise NotFoundError(f"unknown workflow run {resume_run_id!r}")
             state = {k: v for k, v in prev.items() if not k.startswith("_")}
+            state.setdefault("approvals", {})
+            # Re-evaluate everything that did not finish: the approval gate itself, nodes skipped because an
+            # upstream node had not completed (or the time budget ran out) and failed nodes.
+            state["nodes"] = {nid: st for nid, st in (state.get("nodes") or {}).items()
+                              if st.get("status") in ("succeeded", "inconclusive")
+                              or (st.get("status") == "skipped" and not _retryable_skip(st))}
+            state["status"] = "running"
+            state.pop("finished_at", None)
+            state["resumed_at"] = utcnow().isoformat()
         else:
             state = {"id": wf_run_id or new_id("wfrun"), "workflow_id": spec.id, "workflow_name": spec.name, "dataset_id": dataset_id,
                      "status": "running", "nodes": {}, "approvals": {}, "started_at": utcnow().isoformat()}

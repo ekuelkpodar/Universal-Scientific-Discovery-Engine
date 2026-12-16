@@ -42,8 +42,11 @@ export function Heatmap({ z, xLabels, yLabels, ariaLabel }: HeatmapProps) {
   const cols = Math.max(...z.map((r) => r.length), 1);
   const labelW = Math.min(140, Math.max(40, ...yLabels.map((l) => l.length * 6.5)));
   const cell = Math.max(14, Math.min(56, (600 - labelW) / cols));
-  const top = Math.min(110, Math.max(24, ...xLabels.map((l) => Math.min(l.length, 16) * 5.5)));
-  const W = labelW + cols * cell + 8;
+  const longest = Math.max(1, ...xLabels.map((l) => Math.min(l.length, 16)));
+  // labels are rotated -45°, so they need ~0.71 × their length both upwards and to the right
+  const rotate = longest > 3;
+  const top = rotate ? Math.min(110, Math.max(24, longest * 5 + 14)) : 22;
+  const W = labelW + cols * cell + Math.max(8, longest * 5);
   const H = top + rows * cell + 8;
   const showText = cell >= 34 && rows * cols <= 144;
 
@@ -52,7 +55,7 @@ export function Heatmap({ z, xLabels, yLabels, ariaLabel }: HeatmapProps) {
       <div className="relative overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.2 }} className="h-auto w-full" role="img" aria-label={ariaLabel} onPointerLeave={() => setHover(null)}>
           {xLabels.map((l, j) => (
-            <text key={`x${j}`} transform={`translate(${labelW + j * cell + cell / 2} ${top - 6}) rotate(-45)`} fontSize="11" fill="#334155">
+            <text key={`x${j}`} transform={`translate(${labelW + j * cell + cell / 2} ${top - 6})${rotate ? " rotate(-45)" : ""}`} textAnchor={rotate ? "start" : "middle"} fontSize="11" fill="#334155">
               {l.length > 16 ? `${l.slice(0, 15)}…` : l}
             </text>
           ))}

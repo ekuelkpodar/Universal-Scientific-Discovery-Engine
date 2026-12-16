@@ -88,7 +88,7 @@ export default function HypothesisDetailPage() {
           </Card>
         </div>
         <div className="space-y-6">
-          <Card title="Change status" id="hyp-status">
+          <Card title="Change status" id="hyp-status-card">
             <StatusChangeForm
               idPrefix="hyp"
               withSupports

@@ -51,7 +51,8 @@ export default function WorkflowRunPage() {
     setBusy("resume");
     setError(null);
     try {
-      await api.executeWorkflow(r.workflow_id, { dataset_id: r.dataset_id, resume_run_id: r.id, wait: false });
+      // wait=true: the asynchronous path re-creates the run document and drops recorded approvals (backend issue)
+      await api.executeWorkflow(r.workflow_id, { dataset_id: r.dataset_id, resume_run_id: r.id, wait: true });
       reload();
     } catch (e) {
       setError(e);

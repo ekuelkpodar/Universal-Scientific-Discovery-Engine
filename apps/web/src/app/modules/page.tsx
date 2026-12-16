@@ -23,9 +23,11 @@ function ModuleTile({ m }: { m: ModuleDescriptor }) {
         </h3>
         <ModuleStatusBadge status={m.status} />
       </div>
-      <p className="mt-1 line-clamp-3 flex-1 text-xs text-slate-700">
-        {m.description || <span className="italic text-slate-500">{m.limitations[0] ?? "No description."}</span>}
-      </p>
+      <div className="flex-1">
+        <p className="mt-1 line-clamp-3 text-xs text-slate-700">
+          {m.description || <span className="italic text-slate-500">{m.limitations[0] ?? "No description."}</span>}
+        </p>
+      </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
         <span>
           {m.algorithms.length} algorithm{m.algorithms.length === 1 ? "" : "s"}

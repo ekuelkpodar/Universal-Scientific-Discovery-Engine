@@ -46,7 +46,7 @@ DEMOS: dict[str, dict[str, Any]] = {
     "pendulum_periods": {"description": "Small-angle pendulum period vs length (T = 2π√(L/g)), 0.5% noise.", "domain": "physics",
                          "make": _pendulum_periods, "units": {"length": "m", "period": "s"}},
     "scale_free_network": {"description": "Barabási–Albert network (n=500, m=2) edge list.", "domain": "network_science",
-                           "make": lambda s: _sim("barabasi_albert", seed=s), "units": {}, "modality": "graph"},
+                           "make": lambda s: _sim("barabasi_albert", {"n": 500, "m": 2}, seed=s), "units": {}, "modality": "graph"},
 }
 
 

@@ -78,7 +78,7 @@ def build_report(platform: Platform, run_ids: list[str], *, title: str = "USDE r
     rid = new_id("rep")
     path = platform.settings.data_dir / "reports" / f"{rid}.md"
     path.write_text(md)
-    doc = {"id": rid, "title": title, "run_ids": run_ids, "hypothesis_ids": hypothesis_ids or [], "path": str(path),
+    doc = {"id": rid, "title": title, "run_ids": run_ids, "hypothesis_ids": hypothesis_ids or [], "path": f"reports/{rid}.md",  # relative to the data directory; never expose server paths
            "created_at": utcnow().isoformat(), "markdown": md}
     platform.db.put_document(rid, "report", doc, project_id=project_id, title=title)
     return doc

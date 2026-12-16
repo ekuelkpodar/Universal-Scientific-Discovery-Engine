@@ -124,6 +124,8 @@ class NetworkDiscovery(BaseDiscoveryModule):
     # ------------------------------------------------------------------ marginal
     def _algo_correlation_network(self, request: DiscoveryRequest, frame: pd.DataFrame, ctx: ExecutionContext,
                                   result: DiscoveryResult) -> None:
+        if _edge_list_guard(self, request, frame, ctx, result):
+            return
         X, names = data_matrix(request, frame, min_rows=10, min_cols=2)
         n, d = X.shape
         method = str(request.configuration.get("method", "pearson"))
@@ -150,6 +152,8 @@ class NetworkDiscovery(BaseDiscoveryModule):
     # ------------------------------------------------------------------ partial
     def _algo_partial_correlation_network(self, request: DiscoveryRequest, frame: pd.DataFrame, ctx: ExecutionContext,
                                           result: DiscoveryResult) -> None:
+        if _edge_list_guard(self, request, frame, ctx, result):
+            return
         X, names = data_matrix(request, frame, min_rows=20, min_cols=3)
         n, d = X.shape
         Z = standardize(X)
@@ -225,6 +229,8 @@ class NetworkDiscovery(BaseDiscoveryModule):
     # ------------------------------------------------------------------ mutual information
     def _algo_mutual_information_network(self, request: DiscoveryRequest, frame: pd.DataFrame, ctx: ExecutionContext,
                                          result: DiscoveryResult) -> None:
+        if _edge_list_guard(self, request, frame, ctx, result):
+            return
         X, names = data_matrix(request, frame, min_rows=30, min_cols=2, max_rows=20000)
         n, d = X.shape
         alpha = config_get(request, "alpha", 0.05, lo=1e-9, hi=0.5)
@@ -349,3 +355,20 @@ class NetworkDiscovery(BaseDiscoveryModule):
             falsification=["AUC near 0.5 on links that appear later in time"],
             support=[e], data={"indices": summary, "best_index": best},
         ))
+
+
+def _edge_list_guard(module: NetworkDiscovery, request: DiscoveryRequest, frame: pd.DataFrame, ctx: ExecutionContext,
+                     result: DiscoveryResult) -> bool:
+    """An edge list (source/target node ids) is not a table of variables: correlating node-id columns is meaningless.
+    Without an explicit algorithm such data goes to link prediction; with an association algorithm and no named
+    feature columns it is refused. Returns True when the request was handled here."""
+    cols = {str(c).lower() for c in frame.columns}
+    if request.feature_variables or not {"source", "target"} <= cols:
+        return False
+    if request.algorithm is None:
+        result.algorithm = "link_prediction"
+        result.warnings.append("dataset is an edge list; ran link_prediction instead of an association network")
+        module._algo_link_prediction(request, frame, ctx, result)
+        return True
+    raise InputValidationError("dataset looks like an edge list (source/target node ids); association networks need a "
+                               "table of variables. Use algorithm 'link_prediction', or name feature_variables explicitly.")

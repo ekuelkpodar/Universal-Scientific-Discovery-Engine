@@ -90,17 +90,22 @@ function layout(nodes: NetNode[], edges: NetEdge[], H: number): Map<string, { x:
     }
     temp *= 0.975;
   }
-  // fit to viewport
+  // fit to viewport with one uniform scale (no stretching), centred, leaving room for labels
   const xs = pos.map((p) => p.x);
   const ys = pos.map((p) => p.y);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const pad = 30;
+  const padX = 40;
+  const padRight = 120;
+  const padY = 30;
+  const spanX = x1 - x0 || 1;
+  const spanY = y1 - y0 || 1;
+  let k2 = Math.min((W - padX - padRight) / spanX, (H - 2 * padY) / spanY);
+  if (n <= 3) k2 = Math.min(k2, 220 / Math.max(spanX, spanY));
+  const offX = padX + (W - padX - padRight - spanX * k2) / 2;
+  const offY = padY + (H - 2 * padY - spanY * k2) / 2;
   const out = new Map<string, { x: number; y: number }>();
   nodes.forEach((nd, i) => {
-    out.set(nd.id, {
-      x: pad + ((pos[i].x - x0) / (x1 - x0 || 1)) * (W - 2 * pad),
-      y: pad + ((pos[i].y - y0) / (y1 - y0 || 1)) * (H - 2 * pad),
-    });
+    out.set(nd.id, { x: offX + (pos[i].x - x0) * k2, y: offY + (pos[i].y - y0) * k2 });
   });
   return out;
 }
@@ -150,7 +155,7 @@ export function NetworkGraph({ nodes, edges, ariaLabel, height = 420, selectedId
               x2={ex}
               y2={ey}
               stroke={e.color ?? (e.sign !== undefined && e.sign < 0 ? "#b91c1c" : "#64748b")}
-              strokeOpacity={dim ? 0.15 : 0.7}
+              strokeOpacity={dim ? 0.25 : 0.7}
               strokeWidth={1.5}
               strokeDasharray={e.sign !== undefined && e.sign < 0 ? "5 3" : undefined}
               markerEnd={e.directed ? `url(#${markerId})` : undefined}
@@ -172,7 +177,7 @@ export function NetworkGraph({ nodes, edges, ariaLabel, height = 420, selectedId
             <g
               key={nd.id}
               transform={`translate(${p.x} ${p.y})`}
-              opacity={dim ? 0.3 : 1}
+              opacity={dim ? 0.45 : 1}
               tabIndex={onSelect ? 0 : undefined}
               role={onSelect ? "button" : undefined}
               aria-label={onSelect ? `${label}` : undefined}
@@ -195,7 +200,7 @@ export function NetworkGraph({ nodes, edges, ariaLabel, height = 420, selectedId
               <circle r={r} fill={nd.color ?? "#257de0"} stroke="#fff" strokeWidth={1.5} />
               <title>{label}</title>
               {labels || hover === nd.id || isSel ? (
-                <text x={r + 4} y={0} dy="0.32em" fontSize="11" fill="#0f172a" stroke="#f8fafc" strokeWidth={3} paintOrder="stroke">
+                <text x={r + 4} y={0} dy="0.32em" fontSize={nodes.length <= 12 ? 14 : 11} fill="#0f172a" stroke="#f8fafc" strokeWidth={3} paintOrder="stroke">
                   {label.length > 28 ? `${label.slice(0, 27)}…` : label}
                 </text>
               ) : null}

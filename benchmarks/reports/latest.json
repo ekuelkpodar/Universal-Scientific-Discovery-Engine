@@ -1,0 +1,3503 @@
+{
+  "id": "bench_7165b6e8ad3e4a16",
+  "created_at": "2026-12-16T18:12:05.721742+00:00",
+  "source_version": "f12bc09a1f4c8dcd657e8baa6c0a3fdf6b51a28c+dirty",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4
+  },
+  "quick": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "cells": 210,
+    "passed": 209,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "recovery_rate": 0.9939393939393939,
+    "negative_control_pass_rate": 1.0
+  },
+  "cells": [
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 2.9102711549079815e-10,
+        "expression": "2.50000000005869*x**2 - 1.08637179352229e-9*x - 1.00000000000532"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.498
+    },
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 6.903616304936077e-11,
+        "expression": "2.50000000002266*x**2 - 2.57179541707512e-10*x - 1.00000000004031"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.355
+    },
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 1.9925134758713884e-10,
+        "expression": "2.49999999997093*x**2 - 7.50940139207501e-10*x - 0.999999999894152"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.336
+    },
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.005171342877837415,
+        "expression": "2.49517599701566*x**2 + 0.00844582149283117*x - 1.01257977405658"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.232
+    },
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.005585105741414599,
+        "expression": "19228.2970072236 - 19229.3453700137*sin(0.0161482561320888*x + 1.57076320541446)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.385
+    },
+    {
+      "benchmark": "sr_quadratic",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.006771635177620473,
+        "expression": "2.51415890791638*x**2 + 0.00104547635276353*x - 1.06702942713487"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.28
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "3.0*sin(1.5*x + 0.3)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.222
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "3.0*sin(1.5*x + 0.3)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.146
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 3.381085515865253e-10,
+        "expression": "-3.00000000040626*sin(1.50000000006566*x + 3.44159265362272) - 5.96871694561994e-10"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.35
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.008787691253471992,
+        "expression": "3.00725393410097*sin(1.49737293365477*x + 0.294619548770918)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.219
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.006711159893633221,
+        "expression": "-2.9983583759859*sin(1.49979512712137*x + 3.44807599790875)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.165
+    },
+    {
+      "benchmark": "sr_sine",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.00917671350152128,
+        "expression": "3.00285430393646*sin(1.50291731342848*x + 0.293699917047455)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.332
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "1.0*x**1.5"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.351
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "1.0*x**1.5"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.288
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "1.0*x**1.5"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.299
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.002642120600842064,
+        "expression": "0.98683793269174*x**1.50379742573104"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.345
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0052300333033467325,
+        "expression": "0.979088056629211*x**1.50581104338507"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.287
+    },
+    {
+      "benchmark": "sr_kepler",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.006229660224486417,
+        "expression": "0.955988579661006*x**1.51383662800715"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.317
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "5.0*exp(-0.7*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.493
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "5.0*exp(-0.7*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.476
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "5.0*exp(-0.7*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.523
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.005082043983267003,
+        "expression": "4.99550563194606*exp(-0.702926647963635*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.387
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.004729289656236451,
+        "expression": "5.0171487920584*exp(-0.704849585373589*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.553
+    },
+    {
+      "benchmark": "sr_exp_decay",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.004439415652379957,
+        "expression": "5.01114004683506*exp(-0.704353466402914*x)"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.599
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 4.922051409706533e-16,
+        "expression": "0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.032
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.0,
+        "expression": "0.5*x1*x2 + 2.0*x1 - 1.0*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.029
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 4.922051409706533e-16,
+        "expression": "0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.029
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.005683784274965514,
+        "expression": "0.489367564521879*x1*x2 + 1.99732775429018*x1 - 0.997454335400012*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.047
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.003603074445837967,
+        "expression": "0.493350398827875*x1*x2 + 2.00141908922829*x1 - 1.00265980392916*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.053
+    },
+    {
+      "benchmark": "sr_multivariate",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "normalised_rmse_vs_truth": 0.004295998577138585,
+        "expression": "0.504802163889557*x1*x2 + 1.99336141853913*x1 - 0.996199425337793*x2**2"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.054
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.306
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.306
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.349
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.275
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.269
+    },
+    {
+      "benchmark": "neg_sr_noise",
+      "module": "symbolic_regression",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.308
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -2.0,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.013
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -2.0,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -1.9999999999999984,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -2.002296644358918,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -2.0024152319483584,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "implicit_ideal_gas",
+      "module": "equation_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": -1.9993909968648924,
+        "extra": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.00020971534787188388
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.041
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.00020971534787188388
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.039
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.00020971534787188388
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.036
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.0035819027367901984
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.037
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.0035501236609588776
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.038
+    },
+    {
+      "benchmark": "ode_logistic",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "P": true
+        },
+        "normalised_rmse": {
+          "P": 0.0007940087172572832
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.038
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 1.650002669960387e-05,
+          "v": 1.6436978747433252e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.062
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 1.650002669960387e-05,
+          "v": 1.6436978747433252e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.058
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 1.650002669960387e-05,
+          "v": 1.6436978747433252e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.058
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 0.0011302943363924406,
+          "v": 0.0006080501855308276
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.06
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 0.0002826799146456202,
+          "v": 0.00011685816222387492
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.061
+    },
+    {
+      "benchmark": "ode_oscillator",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "v": true
+        },
+        "normalised_rmse": {
+          "x": 0.0012691533540349171,
+          "v": 0.0009041636657463461
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.066
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.00012751441667474558,
+          "y": 9.381739173125422e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.055
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.00012751441667474558,
+          "y": 9.381739173125422e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.052
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.00012751441667474558,
+          "y": 9.381739173125422e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.052
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.0009141518788695913,
+          "y": 0.0009163593649727107
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.057
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.0005841336982801619,
+          "y": 0.00038025906869710484
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.058
+    },
+    {
+      "benchmark": "ode_lotka_volterra",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true
+        },
+        "normalised_rmse": {
+          "x": 0.002588803146895796,
+          "y": 0.002009060229878237
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.06
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 1.1541934322102122e-05,
+          "y": 9.335193656397937e-05,
+          "z": 1.0800835425139317e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.205
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 1.1541934322102122e-05,
+          "y": 9.335193656397937e-05,
+          "z": 1.0800835425139317e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.205
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 1.1541934322102122e-05,
+          "y": 9.335193656397937e-05,
+          "z": 1.0800835425139317e-05
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.219
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.005,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 0.00012793393991349078,
+          "y": 0.0006919201700948512,
+          "z": 0.00017005922246192209
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.214
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.005,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 0.00032803188605425775,
+          "y": 0.004451614294048272,
+          "z": 0.00013492605964738033
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.217
+    },
+    {
+      "benchmark": "ode_lorenz",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.005,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "per_state_ok": {
+          "x": true,
+          "y": true,
+          "z": true
+        },
+        "normalised_rmse": {
+          "x": 0.00037542731986104033,
+          "y": 0.002688823104178554,
+          "z": 5.082605415309013e-06
+        },
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.214
+    },
+    {
+      "benchmark": "pde_heat",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "D_hat": 0.20266284496616985,
+        "rel_error": 0.01331422483084918,
+        "extra_terms": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.064
+    },
+    {
+      "benchmark": "pde_heat",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "D_hat": 0.20266284496616985,
+        "rel_error": 0.01331422483084918,
+        "extra_terms": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.062
+    },
+    {
+      "benchmark": "pde_heat",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "D_hat": 0.20266284496616985,
+        "rel_error": 0.01331422483084918,
+        "extra_terms": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.061
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.034
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.031
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.033
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.033
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.03
+    },
+    {
+      "benchmark": "neg_ode_random_walk",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.032
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999999996666,
+        "weights": {
+          "S": 0.9999999999999993,
+          "I": 1.0,
+          "R": 1.0
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.009
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999999996666,
+        "weights": {
+          "S": 0.9999999999999993,
+          "I": 1.0,
+          "R": 1.0
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999999996666,
+        "weights": {
+          "S": 0.9999999999999993,
+          "I": 1.0,
+          "R": 1.0
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 0,
+      "noise": 0.001,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999854197151,
+        "weights": {
+          "S": 0.9995942398852882,
+          "I": 1.0,
+          "R": 0.9997094973909483
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 1,
+      "noise": 0.001,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999949249956,
+        "weights": {
+          "S": 0.9997895037744533,
+          "I": 1.0,
+          "R": 0.999783273023881
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "conservation_sir",
+      "module": "conservation_law_discovery",
+      "seed": 2,
+      "noise": 0.001,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "cosine": 0.9999999991150021,
+        "weights": {
+          "S": 0.9999004995936566,
+          "I": 1.0,
+          "R": 0.9999734028738627
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.2499999999999999,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.018
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.2499999999999999,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.014
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.2499999999999999,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 0,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.24983513464814194,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 1,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.24961948383087282,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "invariant_energy",
+      "module": "invariant_discovery",
+      "seed": 2,
+      "noise": 0.01,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ratio": 0.2500700573131911,
+        "extra_terms": []
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.7498439677021147
+      },
+      "status": "succeeded",
+      "runtime_s": 0.014
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.7501405662207061
+      },
+      "status": "succeeded",
+      "runtime_s": 0.014
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.7498396947673104
+      },
+      "status": "succeeded",
+      "runtime_s": 0.013
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.749063806212687
+      },
+      "status": "succeeded",
+      "runtime_s": 0.014
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.7508433973242368
+      },
+      "status": "succeeded",
+      "runtime_s": 0.013
+    },
+    {
+      "benchmark": "scaling_allometric",
+      "module": "scaling_law_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "exponent": 0.7490381686038635
+      },
+      "status": "succeeded",
+      "runtime_s": 0.013
+    },
+    {
+      "benchmark": "scaling_powerlaw_tail",
+      "module": "scaling_law_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "alpha": 2.5165092342627116
+      },
+      "status": "succeeded",
+      "runtime_s": 0.449
+    },
+    {
+      "benchmark": "scaling_powerlaw_tail",
+      "module": "scaling_law_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "alpha": 2.5042217269349827
+      },
+      "status": "succeeded",
+      "runtime_s": 0.47
+    },
+    {
+      "benchmark": "scaling_powerlaw_tail",
+      "module": "scaling_law_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "alpha": 2.462271012643532
+      },
+      "status": "succeeded",
+      "runtime_s": 0.454
+    },
+    {
+      "benchmark": "causal_collider_pc",
+      "module": "causal_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y",
+            "w"
+          ],
+          [
+            "z",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "causal_collider_pc",
+      "module": "causal_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y",
+            "w"
+          ],
+          [
+            "z",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.005
+    },
+    {
+      "benchmark": "causal_collider_pc",
+      "module": "causal_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y",
+            "w"
+          ],
+          [
+            "z",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.005
+    },
+    {
+      "benchmark": "causal_granger",
+      "module": "causal_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.005
+    },
+    {
+      "benchmark": "causal_granger",
+      "module": "causal_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "causal_granger",
+      "module": "causal_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "shd": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "estimated": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "neg_causal_independent",
+      "module": "causal_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.003
+    },
+    {
+      "benchmark": "neg_causal_independent",
+      "module": "causal_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.003
+    },
+    {
+      "benchmark": "neg_causal_independent",
+      "module": "causal_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.003
+    },
+    {
+      "benchmark": "backdoor_ate",
+      "module": "counterfactual_inference",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ate": 2.0077077607753644
+      },
+      "status": "succeeded",
+      "runtime_s": 0.032
+    },
+    {
+      "benchmark": "backdoor_ate",
+      "module": "counterfactual_inference",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ate": 2.0074711235093345
+      },
+      "status": "succeeded",
+      "runtime_s": 0.03
+    },
+    {
+      "benchmark": "backdoor_ate",
+      "module": "counterfactual_inference",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "ate": 1.9742588218882722
+      },
+      "status": "succeeded",
+      "runtime_s": 0.03
+    },
+    {
+      "benchmark": "dependency_nonlinear",
+      "module": "dependency_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "found": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.74
+    },
+    {
+      "benchmark": "dependency_nonlinear",
+      "module": "dependency_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "found": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.733
+    },
+    {
+      "benchmark": "dependency_nonlinear",
+      "module": "dependency_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "found": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.734
+    },
+    {
+      "benchmark": "stat_associations_fdr",
+      "module": "statistical_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "recall": 1.0,
+        "false_positives": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.162
+    },
+    {
+      "benchmark": "stat_associations_fdr",
+      "module": "statistical_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "recall": 1.0,
+        "false_positives": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.158
+    },
+    {
+      "benchmark": "stat_associations_fdr",
+      "module": "statistical_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "recall": 1.0,
+        "false_positives": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.158
+    },
+    {
+      "benchmark": "neg_stat_noise",
+      "module": "statistical_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.008
+    },
+    {
+      "benchmark": "neg_stat_noise",
+      "module": "statistical_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.008
+    },
+    {
+      "benchmark": "neg_stat_noise",
+      "module": "statistical_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 1,
+        "status": "succeeded"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.08
+    },
+    {
+      "benchmark": "network_partial_corr",
+      "module": "network_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "edges": [
+          [
+            "x1",
+            "x2"
+          ],
+          [
+            "x2",
+            "x3"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.012
+    },
+    {
+      "benchmark": "network_partial_corr",
+      "module": "network_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "edges": [
+          [
+            "x1",
+            "x2"
+          ],
+          [
+            "x2",
+            "x3"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "network_partial_corr",
+      "module": "network_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "edges": [
+          [
+            "x1",
+            "x2"
+          ],
+          [
+            "x2",
+            "x3"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.011
+    },
+    {
+      "benchmark": "feedback_balancing",
+      "module": "feedback_loop_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "loops": [
+          "balancing"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "feedback_balancing",
+      "module": "feedback_loop_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "loops": [
+          "balancing"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "feedback_balancing",
+      "module": "feedback_loop_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "loops": [
+          "balancing"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": 0.19999999999999998,
+        "growth": -0.010050335853501693
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": 0.19999999999999998,
+        "growth": -0.010050335853501693
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": 0.19999999999999998,
+        "growth": -0.010050335853501693
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": 0.20000543161456347,
+        "growth": -0.010098717123937088
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": 0.19996627168691608,
+        "growth": -0.010115230005707179
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "sysid_dmd",
+      "module": "system_identification",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "omega": -0.20002823882220924,
+        "growth": -0.010104607355103504
+      },
+      "status": "succeeded",
+      "runtime_s": 0.004
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.743
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.717
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.718
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.747
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.737
+    },
+    {
+      "benchmark": "clusters_three",
+      "module": "pattern_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "k": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.746
+    },
+    {
+      "benchmark": "neg_clusters_unimodal",
+      "module": "pattern_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.755
+    },
+    {
+      "benchmark": "neg_clusters_unimodal",
+      "module": "pattern_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.774
+    },
+    {
+      "benchmark": "neg_clusters_unimodal",
+      "module": "pattern_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.758
+    },
+    {
+      "benchmark": "regime_mean_shift",
+      "module": "regime_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "change_points": [
+          500
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.022
+    },
+    {
+      "benchmark": "regime_mean_shift",
+      "module": "regime_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "change_points": [
+          501
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.022
+    },
+    {
+      "benchmark": "regime_mean_shift",
+      "module": "regime_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "change_points": [
+          500
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.022
+    },
+    {
+      "benchmark": "neg_regime_stationary",
+      "module": "regime_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.017
+    },
+    {
+      "benchmark": "neg_regime_stationary",
+      "module": "regime_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.017
+    },
+    {
+      "benchmark": "neg_regime_stationary",
+      "module": "regime_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.017
+    },
+    {
+      "benchmark": "anomaly_injected",
+      "module": "anomaly_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "n_flagged": 11
+      },
+      "status": "succeeded",
+      "runtime_s": 0.538
+    },
+    {
+      "benchmark": "anomaly_injected",
+      "module": "anomaly_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "n_flagged": 11
+      },
+      "status": "succeeded",
+      "runtime_s": 0.524
+    },
+    {
+      "benchmark": "anomaly_injected",
+      "module": "anomaly_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "n_flagged": 11
+      },
+      "status": "succeeded",
+      "runtime_s": 0.534
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.008
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "periodicity_50",
+      "module": "temporal_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "periods": [
+          50.0
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.007
+    },
+    {
+      "benchmark": "neg_periodicity_white",
+      "module": "temporal_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "neg_periodicity_white",
+      "module": "temporal_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "neg_periodicity_white",
+      "module": "temporal_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.006
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 2.9968485768395006,
+          "b": 1.1982711542103706,
+          "c": 0.500457768731869
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.132
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 3.00327406798282,
+          "b": 1.2013397860452664,
+          "c": 0.4991800893992431
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.129
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 2.9991047058183327,
+          "b": 1.198867901822852,
+          "c": 0.49988137634728075
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.131
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 2.9810487765459976,
+          "b": 1.1894700721835434,
+          "c": 0.5026824694745327
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.134
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 3.019700359810459,
+          "b": 1.2080696596976586,
+          "c": 0.49508407180495656
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.132
+    },
+    {
+      "benchmark": "param_exp_decay",
+      "module": "parameter_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "estimates": {
+          "a": 2.9946601629637626,
+          "b": 1.1932375396498442,
+          "c": 0.49928683783386346
+        },
+        "covered_or_close": {
+          "a": true,
+          "b": true,
+          "c": true
+        }
+      },
+      "status": "succeeded",
+      "runtime_s": 0.134
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.038
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.037
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.037
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.036
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.037
+    },
+    {
+      "benchmark": "bayes_variable_selection",
+      "module": "bayesian_inference",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "best_model": [
+          "x1",
+          "x2"
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.037
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.203
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.273
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.204
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "fail",
+      "score": {
+        "passed": false,
+        "components": 2
+      },
+      "status": "succeeded",
+      "runtime_s": 0.141
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.269
+    },
+    {
+      "benchmark": "topology_three_components",
+      "module": "topological_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.204
+    },
+    {
+      "benchmark": "neg_topology_gaussian",
+      "module": "topological_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.193
+    },
+    {
+      "benchmark": "neg_topology_gaussian",
+      "module": "topological_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.366
+    },
+    {
+      "benchmark": "neg_topology_gaussian",
+      "module": "topological_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.192
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.9218833351068805
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.9148797842003489
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.9160395232538512
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.8298555868709276
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.7921544396985177
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "spatial_autocorrelation",
+      "module": "spatial_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": "True",
+        "morans_i": 0.8055224355581315
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "neg_spatial_random",
+      "module": "spatial_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "neg_spatial_random",
+      "module": "spatial_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "neg_spatial_random",
+      "module": "spatial_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "dynamics_lorenz_chaos",
+      "module": "dynamical_systems_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "largest_lyapunov": 1.4313656562747283,
+        "truth": 0.906
+      },
+      "status": "succeeded",
+      "runtime_s": 0.093
+    },
+    {
+      "benchmark": "dynamics_lorenz_chaos",
+      "module": "dynamical_systems_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "largest_lyapunov": 1.3334393385100864,
+        "truth": 0.906
+      },
+      "status": "succeeded",
+      "runtime_s": 0.092
+    },
+    {
+      "benchmark": "dynamics_lorenz_chaos",
+      "module": "dynamical_systems_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "largest_lyapunov": 1.3008212224251723,
+        "truth": 0.906
+      },
+      "status": "succeeded",
+      "runtime_s": 0.085
+    },
+    {
+      "benchmark": "neg_dynamics_ar1",
+      "module": "dynamical_systems_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.126
+    },
+    {
+      "benchmark": "neg_dynamics_ar1",
+      "module": "dynamical_systems_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.129
+    },
+    {
+      "benchmark": "neg_dynamics_ar1",
+      "module": "dynamical_systems_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.125
+    },
+    {
+      "benchmark": "dfa_brownian",
+      "module": "multiscale_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "dfa_alpha": 1.5671055142070742
+      },
+      "status": "succeeded",
+      "runtime_s": 0.074
+    },
+    {
+      "benchmark": "dfa_brownian",
+      "module": "multiscale_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "dfa_alpha": 1.5592138859581726
+      },
+      "status": "succeeded",
+      "runtime_s": 0.071
+    },
+    {
+      "benchmark": "dfa_brownian",
+      "module": "multiscale_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "dfa_alpha": 1.5326231497329856
+      },
+      "status": "succeeded",
+      "runtime_s": 0.07
+    },
+    {
+      "benchmark": "neg_dfa_white",
+      "module": "multiscale_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.07
+    },
+    {
+      "benchmark": "neg_dfa_white",
+      "module": "multiscale_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.071
+    },
+    {
+      "benchmark": "neg_dfa_white",
+      "module": "multiscale_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 0.071
+    },
+    {
+      "benchmark": "neg_phase_step",
+      "module": "phase_transition_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "verdict": "change_point_only"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.281
+    },
+    {
+      "benchmark": "neg_phase_step",
+      "module": "phase_transition_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "verdict": "change_point_only"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.042
+    },
+    {
+      "benchmark": "neg_phase_step",
+      "module": "phase_transition_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "verdict": "change_point_only"
+      },
+      "status": "succeeded",
+      "runtime_s": 0.05
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 0,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 1,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.015
+    },
+    {
+      "benchmark": "latent_three_factors",
+      "module": "latent_structure_discovery",
+      "seed": 2,
+      "noise": 0.05,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "n_components": 3
+      },
+      "status": "succeeded",
+      "runtime_s": 0.016
+    },
+    {
+      "benchmark": "neg_model_search_noise",
+      "module": "automated_model_discovery",
+      "seed": 0,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 6.649
+    },
+    {
+      "benchmark": "neg_model_search_noise",
+      "module": "automated_model_discovery",
+      "seed": 1,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 6.697
+    },
+    {
+      "benchmark": "neg_model_search_noise",
+      "module": "automated_model_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": true,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "false_discoveries": 0,
+        "status": "inconclusive"
+      },
+      "status": "inconclusive",
+      "runtime_s": 6.614
+    }
+  ],
+  "markdown": "# USDE benchmark report\n\n- created: 2026-12-16T18:12:05.721742+00:00\n- source: f12bc09a1f4c8dcd657e8baa6c0a3fdf6b51a28c+dirty\n- seeds: [0, 1, 2]; quick mode: False\n- cells: 210 (pass 209, fail 1, error 0, skipped 0)\n- recovery rate (positive benchmarks): 99%\n- negative-control pass rate: 100%\n\n| benchmark | module | noise | seed | outcome | detail |\n|---|---|---|---|---|---|\n| sr_quadratic | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=2.91e-10, expression=2.50000000005869*x**2 - 1.08637179352229e-9*x - 1.00000000000532 |\n| sr_quadratic | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=6.9e-11, expression=2.50000000002266*x**2 - 2.57179541707512e-10*x - 1.00000000004031 |\n| sr_quadratic | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=1.99e-10, expression=2.49999999997093*x**2 - 7.50940139207501e-10*x - 0.999999999894152 |\n| sr_quadratic | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00517, expression=2.49517599701566*x**2 + 0.00844582149283117*x - 1.01257977405658 |\n| sr_quadratic | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00559, expression=19228.2970072236 - 19229.3453700137*sin(0.0161482561320888*x + 1.5707632054 |\n| sr_quadratic | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00677, expression=2.51415890791638*x**2 + 0.00104547635276353*x - 1.06702942713487 |\n| sr_sine | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=3.38e-10, expression=-3.00000000040626*sin(1.50000000006566*x + 3.44159265362272) - 5.968716945 |\n| sr_sine | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00879, expression=3.00725393410097*sin(1.49737293365477*x + 0.294619548770918) |\n| sr_sine | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00671, expression=-2.9983583759859*sin(1.49979512712137*x + 3.44807599790875) |\n| sr_sine | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00918, expression=3.00285430393646*sin(1.50291731342848*x + 0.293699917047455) |\n| sr_kepler | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00264, expression=0.98683793269174*x**1.50379742573104 |\n| sr_kepler | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00523, expression=0.979088056629211*x**1.50581104338507 |\n| sr_kepler | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00623, expression=0.955988579661006*x**1.51383662800715 |\n| sr_exp_decay | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00508, expression=4.99550563194606*exp(-0.702926647963635*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00473, expression=5.0171487920584*exp(-0.704849585373589*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00444, expression=5.01114004683506*exp(-0.704353466402914*x) |\n| sr_multivariate | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=0.5*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00568, expression=0.489367564521879*x1*x2 + 1.99732775429018*x1 - 0.997454335400012*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.0036, expression=0.493350398827875*x1*x2 + 2.00141908922829*x1 - 1.00265980392916*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.0043, expression=0.504802163889557*x1*x2 + 1.99336141853913*x1 - 0.996199425337793*x2**2 |\n| neg_sr_noise | symbolic_regression | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| implicit_ideal_gas | equation_discovery | 0.0 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 2 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 2 | pass | ratio=-2 |\n| ode_logistic | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 2 | pass | status=succeeded |\n| pde_heat | differential_equation_discovery | 0.0 | 0 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 1 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 2 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| conservation_sir | conservation_law_discovery | 0.0 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 2 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 2 | pass | cosine=1 |\n| invariant_energy | invariant_discovery | 0.0 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 2 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 2 | pass | ratio=0.25 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 0 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 1 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 2 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 0 | pass | exponent=0.749 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 1 | pass | exponent=0.751 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 2 | pass | exponent=0.749 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 0 | pass | alpha=2.52 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 1 | pass | alpha=2.5 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 2 | pass | alpha=2.46 |\n| causal_collider_pc | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| neg_causal_independent | causal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=succeeded |\n| backdoor_ate | counterfactual_inference | 0.0 | 0 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 1 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 2 | pass | ate=1.97 |\n| dependency_nonlinear | dependency_discovery | 0.0 | 0 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 1 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 2 | pass |  |\n| stat_associations_fdr | statistical_discovery | 0.0 | 0 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 1 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 2 | pass | recall=1, false_positives=0 |\n| neg_stat_noise | statistical_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 2 | pass | false_discoveries=1, status=succeeded |\n| network_partial_corr | network_discovery | 0.0 | 0 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 1 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 2 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 0 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 1 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 2 | pass |  |\n| sysid_dmd | system_identification | 0.0 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 2 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 2 | pass | omega=-0.2, growth=-0.0101 |\n| clusters_three | pattern_discovery | 0.0 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 2 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 2 | pass | k=3 |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| regime_mean_shift | regime_discovery | 0.0 | 0 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 1 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 2 | pass |  |\n| neg_regime_stationary | regime_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| anomaly_injected | anomaly_discovery | 0.0 | 0 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 1 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 2 | pass | precision=0.909, recall=1, n_flagged=11 |\n| periodicity_50 | temporal_discovery | 0.0 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 2 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 2 | pass |  |\n| neg_periodicity_white | temporal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| param_exp_decay | parameter_discovery | 0.0 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 2 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 2 | pass |  |\n| topology_three_components | topological_discovery | 0.0 | 0 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 2 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 0 | fail | components=2 |\n| topology_three_components | topological_discovery | 0.05 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 2 | pass | components=3 |\n| neg_topology_gaussian | topological_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 0 | pass | morans_i=0.922 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 1 | pass | morans_i=0.915 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 2 | pass | morans_i=0.916 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 0 | pass | morans_i=0.83 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 1 | pass | morans_i=0.792 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 2 | pass | morans_i=0.806 |\n| neg_spatial_random | spatial_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 0 | pass | largest_lyapunov=1.43, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 1 | pass | largest_lyapunov=1.33, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 2 | pass | largest_lyapunov=1.3, truth=0.906 |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 2 | pass | status=inconclusive |\n| dfa_brownian | multiscale_discovery | 0.0 | 0 | pass | dfa_alpha=1.57 |\n| dfa_brownian | multiscale_discovery | 0.0 | 1 | pass | dfa_alpha=1.56 |\n| dfa_brownian | multiscale_discovery | 0.0 | 2 | pass | dfa_alpha=1.53 |\n| neg_dfa_white | multiscale_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 2 | pass | status=inconclusive |\n| neg_phase_step | phase_transition_discovery | 0.0 | 0 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 1 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 2 | pass | verdict=change_point_only |\n| latent_three_factors | latent_structure_discovery | 0.0 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 2 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 2 | pass | n_components=3 |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |"
+}

@@ -199,3 +199,74 @@ def test_rate_limit(settings):
     c = TestClient(create_app(Platform(settings)), raise_server_exceptions=False)
     codes = [c.get(f"{API}/modules").status_code for _ in range(5)]
     assert 429 in codes
+
+
+GATED = {"name": "gated", "nodes": [
+    {"id": "profile", "type": "data_validation"},
+    {"id": "gate", "type": "human_approval", "depends_on": ["profile"]},
+    {"id": "stats", "type": "discovery", "module": "statistical_discovery", "depends_on": ["gate"]},
+]}
+
+
+def _wait_wf(client, wf_run_id, until=("completed", "failed"), timeout=60.0):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        st = client.get(f"{API}/workflow-runs/{wf_run_id}").json()
+        if st["status"] in until:
+            return st
+        time.sleep(0.1)
+    raise AssertionError(f"workflow run did not reach {until}: {st}")
+
+
+@pytest.mark.parametrize("mode", ["sync_resume", "async_resume", "approve_and_resume"])
+def test_human_approval_gate_resumes_downstream_nodes(client, mode):
+    did = _demo(client)
+    wid = client.post(f"{API}/workflows", json=GATED).json()["id"]
+    first = client.post(f"{API}/workflows/{wid}/execute", json={"dataset_id": did, "wait": True}).json()
+    assert first["status"] == "awaiting_approval"
+    assert first["nodes"]["gate"]["status"] == "awaiting_approval"
+    assert first["nodes"]["stats"]["status"] == "skipped"
+    rid = first["id"]
+    # approving a node that is not waiting is refused
+    assert client.post(f"{API}/workflow-runs/{rid}/approve", json={"node_id": "stats"}).status_code == 422
+    if mode == "approve_and_resume":
+        r = client.post(f"{API}/workflow-runs/{rid}/approve", json={"node_id": "gate", "resume": True})
+        assert r.status_code == 200
+        done = _wait_wf(client, rid)
+    else:
+        assert client.post(f"{API}/workflow-runs/{rid}/approve", json={"node_id": "gate"}).status_code == 200
+        body = {"dataset_id": did, "resume_run_id": rid, "wait": mode == "sync_resume"}
+        r = client.post(f"{API}/workflows/{wid}/execute", json=body)
+        assert r.status_code == 202, r.text
+        if mode == "async_resume":
+            # the queued document keeps approvals and earlier node results
+            assert "gate" in client.get(f"{API}/workflow-runs/{rid}").json()["approvals"]
+        done = r.json() if mode == "sync_resume" else _wait_wf(client, rid)
+    assert done["status"] == "completed", done
+    assert done["nodes"]["gate"]["status"] == "succeeded"
+    assert done["nodes"]["stats"]["status"] == "succeeded", done["nodes"]["stats"]
+    assert done["nodes"]["stats"].get("run_id")
+
+
+def test_pagination_has_more_and_timestamps_are_utc(client):
+    for name in ("logistic_growth", "free_fall", "pendulum_periods"):
+        _demo(client, name)
+    p1 = client.get(f"{API}/datasets?limit=2").json()
+    assert p1["count"] == 2 and p1["has_more"] is True and p1["next_offset"] == 2
+    p2 = client.get(f"{API}/datasets?limit=2&offset=2").json()
+    assert p2["count"] == 1 and p2["has_more"] is False and p2["next_offset"] is None
+    assert {d["id"] for d in p1["items"]}.isdisjoint({d["id"] for d in p2["items"]})
+    for d in p1["items"] + p2["items"]:
+        assert d["created_at"].endswith("+00:00") or d["created_at"].endswith("Z"), d["created_at"]
+
+
+def test_failed_run_carries_message_and_report_hides_server_path(client):
+    did = _demo(client)
+    r = client.post(f"{API}/modules/statistical_discovery/run?wait=true",
+                    json={"dataset_id": did, "feature_variables": ["no_such_column"]}).json()
+    assert r["status"] == "failed" and "no_such_column" in r["message"], r
+    assert r["created_at"].endswith("+00:00")
+    run = client.post(f"{API}/modules/statistical_discovery/run?wait=true",
+                      json={"dataset_id": did, "feature_variables": ["t", "N"]}).json()
+    rep = client.post(f"{API}/reports", json={"run_ids": [run["id"]]}).json()
+    assert not rep["path"].startswith("/") and rep["path"].startswith("reports/")
