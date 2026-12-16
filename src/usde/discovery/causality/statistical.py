@@ -148,9 +148,13 @@ class StatisticalDiscovery(BaseDiscoveryModule):
 
     # ------------------------------------------------------------------ associations
     def _algo_association_tests(self, request, frame, ctx: ExecutionContext, result: DiscoveryResult) -> None:
+        numeric = list(frame.select_dtypes("number").columns)
         cols = [*request.target_variables, *[c for c in request.feature_variables if c not in request.target_variables]]
+        if request.target_variables and not request.feature_variables:
+            # target(s) only: test them against every other numeric column (time column excluded)
+            cols += [c for c in numeric if c not in cols and c != request.time_variable]
         if not cols:
-            cols = list(frame.select_dtypes("number").columns)
+            cols = numeric
         if len(cols) < 2:
             raise InputValidationError("association tests need at least two numeric columns")
         if len(cols) > 60:

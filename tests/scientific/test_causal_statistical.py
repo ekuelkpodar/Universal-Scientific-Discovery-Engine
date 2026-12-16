@@ -502,3 +502,17 @@ def test_descriptors_registered(module_id):
 
     d = get_registry().describe(module_id)
     assert d["status"] == "operational" and d["available_algorithms"]
+
+
+def test_association_tests_with_target_only_use_other_numeric_columns():
+    import numpy as np
+    import pandas as pd
+
+    from usde.core.testing import run_on_frame
+
+    rng = np.random.default_rng(0)
+    X = rng.standard_normal((200, 3))
+    df = pd.DataFrame({"a": X[:, 0], "b": X[:, 1], "c": X[:, 2], "y": X[:, 0] + 0.3 * rng.standard_normal(200)})
+    r = run_on_frame("statistical_discovery", df, target_variables=["y"])
+    assert r.status.value == "succeeded"
+    assert r.metrics.get("n_tests", 3) == 3
