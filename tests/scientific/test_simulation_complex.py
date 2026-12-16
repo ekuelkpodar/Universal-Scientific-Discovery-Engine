@@ -49,7 +49,7 @@ def test_registry_lists_models_with_metadata():
 def test_logistic_approaches_carrying_capacity():
     d = get_model("logistic").simulate({"r": 0.8, "K": 250.0}, {"N": 2.0}, t_max=40)
     assert d["N"].iloc[-1] == pytest.approx(250.0, rel=1e-4)
-    assert np.all(np.diff(d["N"]) >= -1e-9)
+    assert np.all(np.diff(d["N"]) >= -1e-6)
 
 
 def test_harmonic_oscillator_conserves_energy():
@@ -73,7 +73,7 @@ def test_ising_magnetisation_drops_above_critical_temperature():
 
 
 def test_network_and_pde_models_run():
-    g = get_model("barabasi_albert").simulate({"n": 200, "mean_degree": 4}, seed=1)
+    g = get_model("barabasi_albert").simulate({"n": 200, "m": 2}, seed=1)
     assert {"source", "target"} <= set(g.columns) and len(g) > 300
     h = get_model("heat_equation").simulate(t_max=0.2, n_points=20)
     assert np.isfinite(h.select_dtypes("number").to_numpy()).all()

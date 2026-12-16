@@ -590,6 +590,62 @@ def s_spatial(res: DiscoveryResult, truth: dict) -> dict:
     return {"passed": bool(sup) and i is not None and np.sign(i) == truth["sign"], "morans_i": i}
 
 
+# --- dynamics classification, scaling exponents, phase transitions (modules 25, 27, 28)
+def g_lorenz_long(seed, noise):
+    from usde.simulation.registry import get_model
+
+    rng = _rng(seed)
+    x0 = [float(v) for v in rng.uniform(-10, 10, 2)] + [float(rng.uniform(10, 30))]
+    d = get_model("lorenz").simulate(initial={"x": x0[0], "y": x0[1], "z": x0[2]}, t_max=70, n_points=3501)
+    d = d[d.t >= 10].reset_index(drop=True)
+    d["x"] = d["x"] + noise * d["x"].std() * rng.standard_normal(len(d))
+    return d, {"lyapunov": 0.906}
+
+
+def s_chaos(res: DiscoveryResult, truth: dict) -> dict:
+    lam = res.metrics.get("largest_lyapunov")
+    ok = res.status.value == "succeeded" and "chao" in res.summary.lower() and lam is not None and lam > 0
+    return {"passed": ok, "largest_lyapunov": lam, "truth": truth["lyapunov"]}
+
+
+def g_ar1_noise(seed, noise):
+    rng = _rng(seed)
+    x = np.zeros(2000)
+    for i in range(1, 2000):
+        x[i] = 0.9 * x[i - 1] + rng.normal()
+    return pd.DataFrame({"t": np.arange(2000.0), "x": x}), {}
+
+
+def s_status_inconclusive(res: DiscoveryResult, truth: dict) -> dict:
+    return {"passed": res.status.value == "inconclusive", "status": res.status.value}
+
+
+def g_brownian(seed, noise):
+    rng = _rng(seed)
+    return pd.DataFrame({"x": np.cumsum(rng.normal(size=2048))}), {"alpha": 1.5}
+
+
+def g_white_dfa(seed, noise):
+    rng = _rng(seed)
+    return pd.DataFrame({"x": rng.normal(size=2048)}), {"alpha": 0.5}
+
+
+def s_dfa(res: DiscoveryResult, truth: dict) -> dict:
+    a = res.metrics.get("dfa_alpha")
+    return {"passed": a is not None and abs(a - truth["alpha"]) <= 0.15 and res.status.value == "succeeded", "dfa_alpha": a}
+
+
+def g_step_not_transition(seed, noise):
+    rng = _rng(seed)
+    T = np.linspace(0, 1, 200)
+    return pd.DataFrame({"x": T, "y": (T > 0.5) + rng.normal(0, 0.1, len(T))}), {}
+
+
+def s_not_transition(res: DiscoveryResult, truth: dict) -> dict:
+    v = res.metrics.get("verdict")
+    return {"passed": v != "transition_supported", "verdict": v}
+
+
 def _neg(types: set[ClaimType] | None = None, allow: int = 0):
     return lambda res, truth: _negative(res, types, allow)
 
@@ -691,6 +747,19 @@ BENCHMARKS: list[Benchmark] = [
     Benchmark("neg_spatial_random", "negative", "spatially independent values", "spatial_discovery", g_spatial_random,
               _neg({ClaimType.PATTERN}), {"algorithm": "morans_i", "target_variables": ["z"],
                                           "configuration": {"coordinates": ["x", "y"]}}, noise_levels=(0.0,), negative=True),
+    Benchmark("dynamics_lorenz_chaos", "dynamics", "Lorenz x(t) is chaotic (λ₁ ≈ 0.906)", "dynamical_systems_discovery",
+              g_lorenz_long, s_chaos, {"target_variables": ["x"], "time_variable": "t"}, noise_levels=(0.0,), slow=True),
+    Benchmark("neg_dynamics_ar1", "negative", "AR(1) noise is not deterministic chaos", "dynamical_systems_discovery",
+              g_ar1_noise, s_status_inconclusive, {"target_variables": ["x"], "time_variable": "t"}, noise_levels=(0.0,),
+              negative=True),
+    Benchmark("dfa_brownian", "scaling", "Brownian motion has DFA exponent 1.5", "multiscale_discovery", g_brownian, s_dfa,
+              {"target_variables": ["x"], "algorithm": "dfa"}, noise_levels=(0.0,)),
+    Benchmark("neg_dfa_white", "negative", "white noise has no long-range correlation (α = 0.5)", "multiscale_discovery",
+              g_white_dfa, s_status_inconclusive, {"target_variables": ["x"], "algorithm": "dfa"}, noise_levels=(0.0,),
+              negative=True),
+    Benchmark("neg_phase_step", "negative", "a plain step is a change point, not a phase transition",
+              "phase_transition_discovery", g_step_not_transition, s_not_transition,
+              {"target_variables": ["y"], "feature_variables": ["x"]}, noise_levels=(0.0,), negative=True),
     Benchmark("latent_three_factors", "patterns", "3 latent factors behind 12 variables", "latent_structure_discovery", g_latent,
               s_latent, {"algorithm": "pca_parallel"}),
     Benchmark("neg_model_search_noise", "negative", "target unpredictable from features", "automated_model_discovery", g_model_noise,

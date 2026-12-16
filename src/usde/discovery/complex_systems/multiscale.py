@@ -134,10 +134,10 @@ class MultiscaleDiscovery(BaseDiscoveryModule):
         modalities=["time_series"],
         algorithms=[
             algo("dfa", "Detrended fluctuation analysis", "DFA-1 scaling exponent α with bootstrap CI and shuffled null.",
-                 references=[REFS["peng"]], parameters={"n_boot": {"type": "int", "default": 200}, "n_null": {"type": "int", "default": 19}},
+                 references=[REFS["peng"]], parameters={"n_boot": {"type": "int", "default": 200}, "n_null": {"type": "int", "default": 99}},
                  limitations=["crossovers between scaling regimes are averaged"]),
             algo("haar_wavelet", "Haar wavelet energy spectrum", "Numpy Haar DWT, energy per dyadic scale and spectral slope.",
-                 references=[REFS["mallat"], REFS["abry"]], parameters={"n_null": {"type": "int", "default": 19}},
+                 references=[REFS["mallat"], REFS["abry"]], parameters={"n_null": {"type": "int", "default": 99}},
                  limitations=["Haar wavelets have one vanishing moment (polynomial trends leak into coarse scales)"]),
             algo("multiscale_entropy", "Multiscale sample entropy", "SampEn(m=2, r=0.15 sd) of coarse-grained series vs shuffled surrogates.",
                  references=[REFS["costa"], REFS["richman"]],
@@ -171,10 +171,16 @@ class MultiscaleDiscovery(BaseDiscoveryModule):
 
     def _scaling_claim(self, result, *, col, quantity, value, ci, null_vals, statement, interpretation, data, method):
         lo_n, hi_n = float(np.quantile(null_vals, 0.025)), float(np.quantile(null_vals, 0.975))
-        outside = ci[0] > hi_n or ci[1] < lo_n
-        result.metrics.update({quantity: value, f"{quantity}_ci95": list(ci), "null_range_95": [lo_n, hi_n]})
+        # The regression CI ignores the correlation of fluctuations across scales and is too narrow on its own, so the
+        # estimate must also be far from the shuffled-null distribution (|z| > 3; the null spread reflects the
+        # estimator's sampling variability when there is no correlation structure).
+        sd_n = float(np.std(null_vals, ddof=1)) or 1e-12
+        z = (value - float(np.mean(null_vals))) / sd_n
+        outside = (ci[0] > hi_n or ci[1] < lo_n) and abs(z) > 3.0
+        result.metrics.update({quantity: value, f"{quantity}_ci95": list(ci), "null_range_95": [lo_n, hi_n],
+                               f"{quantity}_null_z": z})
         if not outside:
-            result.summary = f"{quantity} = {value:.3f} (95% CI {ci[0]:.3f}–{ci[1]:.3f}) overlaps the shuffled null [{lo_n:.3f}, {hi_n:.3f}]."
+            result.summary = f"{quantity} = {value:.3f} (95% CI {ci[0]:.3f}–{ci[1]:.3f}) is not clearly separated from the shuffled null [{lo_n:.3f}, {hi_n:.3f}] (z = {z:.1f}; |z| > 3 required)."
             self._null_claim(result, f"No scale-dependent (correlated) structure beyond shuffled data is detected in {col}.",
                              {quantity: value, "ci95": list(ci), "null_range": [lo_n, hi_n]})
             return
@@ -207,7 +213,7 @@ class MultiscaleDiscovery(BaseDiscoveryModule):
             boot.append(_slope(ls, yb)[0])
         ci = (float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975)))
         null = []
-        n_null = config_get(request, "n_null", 19, lo=5, hi=999)
+        n_null = config_get(request, "n_null", 99, lo=5, hi=999)
         for i in range(n_null):
             ctx.report(i / n_null, "shuffled DFA")
             ss, Fs = dfa(rng.permutation(x), s.astype(int))
@@ -231,7 +237,7 @@ class MultiscaleDiscovery(BaseDiscoveryModule):
         beta, se = _slope(lj, lE)
         ci = (beta - 1.96 * se, beta + 1.96 * se)
         rng = np.random.default_rng(request.random_seed)
-        null = [_slope(lj, np.log2(haar_energies(rng.permutation(x))[use]))[0] for _ in range(config_get(request, "n_null", 19, lo=5, hi=999))]
+        null = [_slope(lj, np.log2(haar_energies(rng.permutation(x))[use]))[0] for _ in range(config_get(request, "n_null", 99, lo=5, hi=999))]
         frac = E * (2.0 ** -J)  # energy share per level (coefficients halve each level)
         result.metrics.update(level_energy=E.tolist(), dominant_level=int(J[np.argmax(frac)]), energy_fraction=(frac / frac.sum()).tolist())
         result.visualizations.append({"type": "bar", "title": "Haar detail energy per level", "x": J.tolist(), "y": np.log2(E).tolist(),
@@ -305,7 +311,7 @@ class MultiscaleDiscovery(BaseDiscoveryModule):
 
         H, se, var = hurst(x)
         rng = np.random.default_rng(request.random_seed)
-        null = [hurst(rng.permutation(x))[0] for _ in range(config_get(request, "n_null", 19, lo=5, hi=999))]
+        null = [hurst(rng.permutation(x))[0] for _ in range(config_get(request, "n_null", 99, lo=5, hi=999))]
         result.visualizations.append({"type": "scatter", "title": "Aggregated variance", "x": np.log10(sizes).tolist(),
                                       "y": np.log10(var).tolist(), "x_label": "log10 block size", "y_label": "log10 variance"})
         self._scaling_claim(result, col=col, quantity="hurst_aggregated_variance", value=H, ci=(H - 1.96 * se, H + 1.96 * se),

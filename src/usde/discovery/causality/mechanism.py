@@ -73,7 +73,7 @@ class _Candidate:
         obs = spec.get("observed") or {}
         if not obs:
             raise InputValidationError(f"candidate {self.label!r} needs 'observed': {{state_variable: column}}")
-        for sv, c in obs.items():
+        for c in obs.values():
             if c not in frame_cols:
                 raise InputValidationError(f"column {c!r} (candidate {self.label!r}) not in dataset")
         self.observed: dict[str, str] = {str(k): str(v) for k, v in obs.items()}
@@ -313,7 +313,7 @@ class MechanismDiscovery(BaseDiscoveryModule):
                        statistic={f["label"]: {"aic": f["aic"], "bic": f["bic"]} for f in fits})]
         if best["tail_nrmse"] is not None:
             ev.append(Evidence(kind="held_out_validation",
-                               description=f"held-out tail NRMSE: " + ", ".join(f"{f['label']} {f['tail_nrmse']:.3f}" for f in fits),
+                               description="held-out tail NRMSE: " + ", ".join(f"{f['label']} {f['tail_nrmse']:.3f}" for f in fits),
                                supports=best["tail_nrmse"] <= min(f["tail_nrmse"] for f in fits) * (1 + tol) + 0.02,
                                statistic={f["label"]: f["tail_nrmse"] for f in fits}))
         unc = []

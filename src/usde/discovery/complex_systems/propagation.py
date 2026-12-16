@@ -245,7 +245,7 @@ class PropagationDiscovery(BaseDiscoveryModule):
         if not fits:
             raise InputValidationError("no compartmental model could be fitted")
         w = akaike_weights([f["aic"] for f in fits.values()])
-        for (m, f), wi in zip(fits.items(), w, strict=True):
+        for f, wi in zip(fits.values(), w, strict=True):
             f["akaike_weight"] = wi
         best_m = min(fits, key=lambda m: fits[m]["aic"])
         bf = fits[best_m]
@@ -550,6 +550,22 @@ class PropagationDiscovery(BaseDiscoveryModule):
         lam = np.array([mu + a * b * np.sum(np.exp(-b * (g - t[t < g]))) for g in grid])
         result.visualizations.append({"type": "line", "title": "Fitted conditional intensity", "x": (grid + t0).tolist(), "y": lam.tolist(),
                                       "x_label": "time", "y_label": "λ(t)"})
+        memory = 1.0 / (b * T)  # excitation decay time as a fraction of the observation window
+        result.metrics["excitation_memory_fraction"] = memory
+        if p < 0.05 and (memory > 0.1 or a > 0.98):
+            # kernel decays over a large part of the record (or explosive fit): the "excitation" is
+            # indistinguishable from a slow trend in the background rate, so no self-excitation claim
+            result.status = RunStatus.INCONCLUSIVE
+            result.summary = (f"Hawkes fit is not identifiable: excitation decay time 1/β = {1 / b:.3g} is {memory:.0%} of the "
+                              f"record (branching ratio {a:.3f}); a slowly varying background rate explains the data equally well.")
+            result.warnings.append("degenerate Hawkes fit (long-memory kernel or branching ratio at the boundary)")
+            result.claims.append(ScientificClaim(
+                statement="Self-excitation cannot be separated from a slowly varying background rate in these event times.",
+                claim_type=ClaimType.NULL_RESULT, epistemic_status=EpistemicStatus.UNRESOLVED, variables=[col],
+                assumptions=["exponential excitation kernel"],
+                limitations=["a longer record or a model with an explicit time-varying background is needed"],
+                alternatives=["inhomogeneous Poisson process with a trend"], data=result.metrics.copy()))
+            return
         if p >= 0.05:
             result.status = RunStatus.INCONCLUSIVE
             result.summary = f"No self-excitation: Hawkes vs Poisson LR = {LR:.2f}, p = {p:.3f}."

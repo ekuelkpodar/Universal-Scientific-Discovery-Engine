@@ -111,7 +111,7 @@ class _Problem:
         omap = c.get("observed_map") or {v: v for v in request.target_variables}
         if not omap:
             raise InputValidationError("give target_variables (named like model outputs) or configuration.observed_map {model_col: data_col}")
-        for mc, dc in omap.items():
+        for dc in omap.values():
             if dc not in frame.columns:
                 raise InputValidationError(f"observed column {dc!r} not in dataset")
         self.omap = {str(k): str(v) for k, v in omap.items()}
@@ -366,7 +366,7 @@ class SimulationBasedInference(BaseDiscoveryModule):
             ppc_ok = np.isfinite(ppc_r2) and ppc_r2 >= 0.5
         if not ppc_ok or uninformative:
             result.status = RunStatus.INCONCLUSIVE
-            why = ("the posterior-median simulation does not reproduce the data (R² = %.2f)" % ppc_r2) if not ppc_ok else \
+            why = f"the posterior-median simulation does not reproduce the data (R² = {ppc_r2:.2f})" if not ppc_ok else \
                 "the data barely constrain the parameters (posterior ≈ prior)"
             result.summary = f"Simulation-based inference inconclusive: {why}."
             result.claims.append(ScientificClaim(
