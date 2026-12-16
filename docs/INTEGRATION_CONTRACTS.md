@@ -5,6 +5,10 @@ absent.
 
 ## HTTP API `/api/v1` — version notes
 
+- **0.1.2** (knowledge-graph data shape):
+  - assumption nodes are identified by `assumption:<16 hex>`, a hash of the normalised assumption text;
+  - the text is on the `HAS_ASSUMPTION` edge (`properties.text`) and is the node's `label` in `/knowledge-graph`;
+  - edge endpoints may be up to 255 characters.
 - **0.1.1** (additive, backwards compatible):
   - list endpoints add `has_more` and `next_offset`; `count` remains the number of items on the page;
   - `POST /workflow-runs/{id}/approve` accepts `resume: true` to continue the run in the background, and returns

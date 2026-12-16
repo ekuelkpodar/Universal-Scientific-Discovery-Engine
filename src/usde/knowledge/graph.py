@@ -8,6 +8,7 @@ epistemic status (enforced in :meth:`KnowledgeGraph.relate`).
 
 from __future__ import annotations
 
+import hashlib
 import json
 from typing import Any
 
@@ -42,6 +43,12 @@ CLAIM_TYPE_TO_ENTITY = {
     "hypothesis": "Hypothesis", "theory": "Theory", "validation": "ValidationResult",
 }
 
+
+
+def assumption_node_id(text: str) -> str:
+    """Stable, bounded node id for an assumption; the full text travels on the edge (``text`` property)."""
+    norm = " ".join(text.split()).lower()
+    return "assumption:" + hashlib.sha256(norm.encode()).hexdigest()[:16]
 
 class KnowledgeGraph:
     def __init__(self, db: Database) -> None:
@@ -101,7 +108,7 @@ class KnowledgeGraph:
             self.relate(ev.id, claim.id, "CONTRADICTS", project_id=project_id, evidence=ev.description, source_run_id=run_id,
                         kind=ev.kind)
         for a in claim.assumptions:
-            self.relate(claim.id, f"assumption:{a[:80]}", "HAS_ASSUMPTION", project_id=project_id, text=a)
+            self.relate(claim.id, assumption_node_id(a), "HAS_ASSUMPTION", project_id=project_id, text=a)
         if claim.claim_type.value == "causal" and claim.data.get("cause") and claim.data.get("effect"):
             self.relate(claim.data["cause"], claim.data["effect"], "CAUSES", project_id=project_id,
                         epistemic_status=claim.epistemic_status.value, assumptions=claim.assumptions, source_run_id=run_id,
@@ -130,6 +137,9 @@ class KnowledgeGraph:
     def subgraph(self, project_id: str | None = None, limit: int = 2000) -> dict[str, Any]:
         edges = self.db.edges(project_id=project_id, limit=limit)
         node_ids = {e["source"] for e in edges} | {e["target"] for e in edges}
+        # nodes without a document (assumptions) carry their text on the edge that points at them
+        edge_text = {e["target"]: (e.get("properties") or {}).get("text") for e in edges
+                     if (e.get("properties") or {}).get("text")}
         nodes = []
         for nid in node_ids:
             d = self.db.get_document(nid)
@@ -138,7 +148,7 @@ class KnowledgeGraph:
                               "status": d.get("epistemic_status")})
             else:
                 kind = nid.split(":")[0] if ":" in nid else ("Dataset" if nid.startswith("ds_") else "Evidence" if nid.startswith("ev_") else "Node")
-                nodes.append({"id": nid, "type": kind, "label": nid.split(":", 1)[-1][:120]})
+                nodes.append({"id": nid, "type": kind, "label": (edge_text.get(nid) or nid.split(":", 1)[-1])[:120]})
         return {"nodes": nodes, "edges": edges}
 
     def evidence_chain(self, claim_id: str) -> dict[str, Any]:
