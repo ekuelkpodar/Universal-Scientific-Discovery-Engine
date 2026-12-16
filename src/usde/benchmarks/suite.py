@@ -514,6 +514,82 @@ def s_backdoor(res: DiscoveryResult, truth: dict) -> dict:
     return {"passed": abs(ate - truth["ate"]) < 0.15, "ate": ate}
 
 
+# --- parameters, Bayesian selection, topology, spatial
+def g_param_decay(seed, noise):
+    rng = _rng(seed)
+    x = np.linspace(0, 5, 150)
+    y = 3.0 * np.exp(-1.2 * x) + 0.5
+    y = y + (noise + 0.01) * rng.standard_normal(len(x))
+    return pd.DataFrame({"x": x, "y": y}), {"params": {"a": 3.0, "b": 1.2, "c": 0.5}}
+
+
+def s_params(res: DiscoveryResult, truth: dict) -> dict:
+    est, covered = {}, {}
+    for c in res.claims:
+        d = c.data or {}
+        name = (c.statement.split(" = ")[0] or "").strip()
+        if c.claim_type == ClaimType.PARAMETER and name in truth["params"]:
+            ivs = [u for u in c.uncertainty if u.lower is not None and u.upper is not None]
+            lo, hi = (ivs[0].lower, ivs[0].upper) if ivs else (None, None)
+            est[name] = d.get("estimate")
+            # 95% intervals should cover the truth; also require 5% relative accuracy of the point estimate
+            covered[name] = (lo is not None and hi is not None and lo <= truth["params"][name] <= hi) or \
+                abs(d.get("estimate", np.inf) - truth["params"][name]) <= 0.05 * abs(truth["params"][name])
+    passed = set(covered) == set(truth["params"]) and all(covered.values())
+    return {"passed": passed, "estimates": est, "covered_or_close": covered}
+
+
+def g_bayes_select(seed, noise):
+    rng = _rng(seed)
+    X = rng.standard_normal((200, 4))
+    y = 2 * X[:, 0] - X[:, 1] + (0.5 + noise * 10) * rng.standard_normal(200)
+    return pd.DataFrame({"x1": X[:, 0], "x2": X[:, 1], "x3": X[:, 2], "x4": X[:, 3], "y": y}), {"relevant": ["x1", "x2"]}
+
+
+def s_bayes_select(res: DiscoveryResult, truth: dict) -> dict:
+    best = None
+    for c in res.claims:
+        if c.claim_type == ClaimType.MODEL_SELECTION:
+            best = (c.data or {}).get("best_model", {}).get("features")
+    return {"passed": best is not None and sorted(best) == sorted(truth["relevant"]), "best_model": best}
+
+
+def g_clusters_topology(seed, noise):
+    rng = _rng(seed)
+    centres = [(0, 0), (5, 0), (0, 5)]
+    P = np.vstack([rng.normal(c, 0.3 + noise * 4, (60, 2)) for c in centres])
+    return pd.DataFrame(P, columns=["a", "b"]), {"components": 3}
+
+
+def s_topology(res: DiscoveryResult, truth: dict) -> dict:
+    n = res.metrics.get("n_persistent_components")
+    return {"passed": n == truth["components"], "components": n}
+
+
+def g_gauss_cloud(seed, noise):
+    rng = _rng(seed)
+    return pd.DataFrame(rng.multivariate_normal([0, 0], [[4, 1.5], [1.5, 1]], 300), columns=["a", "b"]), {}
+
+
+def g_spatial_field(seed, noise):
+    rng = _rng(seed)
+    xy = rng.uniform(0, 10, (300, 2))
+    z = np.sin(xy[:, 0] / 2) + np.cos(xy[:, 1] / 2) + (0.2 + noise * 4) * rng.standard_normal(300)
+    return pd.DataFrame({"x": xy[:, 0], "y": xy[:, 1], "z": z}), {"sign": 1}
+
+
+def g_spatial_random(seed, noise):
+    rng = _rng(seed)
+    xy = rng.uniform(0, 10, (300, 2))
+    return pd.DataFrame({"x": xy[:, 0], "y": xy[:, 1], "z": rng.standard_normal(300)}), {}
+
+
+def s_spatial(res: DiscoveryResult, truth: dict) -> dict:
+    sup = _supported(res, {ClaimType.PATTERN})
+    i = res.metrics.get("morans_i")
+    return {"passed": bool(sup) and i is not None and np.sign(i) == truth["sign"], "morans_i": i}
+
+
 def _neg(types: set[ClaimType] | None = None, allow: int = 0):
     return lambda res, truth: _negative(res, types, allow)
 
@@ -598,6 +674,23 @@ BENCHMARKS: list[Benchmark] = [
               {"algorithm": "periodicity", "time_variable": "t"}),
     Benchmark("neg_periodicity_white", "negative", "white noise has no period", "temporal_discovery", g_white,
               _neg({ClaimType.PATTERN}), {"algorithm": "periodicity", "time_variable": "t"}, noise_levels=(0.0,), negative=True),
+    Benchmark("param_exp_decay", "parameters", "y = a·exp(−b·x) + c with a=3, b=1.2, c=0.5", "parameter_discovery",
+              g_param_decay, s_params, {"algorithm": "expression_fit", "target_variables": ["y"], "feature_variables": ["x"],
+                                        "configuration": {"expression": "a*exp(-b*x) + c", "n_boot": 50, "mcmc_steps": 800}}),
+    Benchmark("bayes_variable_selection", "statistics", "y depends on x1, x2 only (x3, x4 irrelevant)", "bayesian_inference",
+              g_bayes_select, s_bayes_select, {"algorithm": "conjugate_linear", "target_variables": ["y"],
+                                               "feature_variables": ["x1", "x2", "x3", "x4"]}),
+    Benchmark("topology_three_components", "structure", "three separated point clouds", "topological_discovery",
+              g_clusters_topology, s_topology, {"algorithm": "persistent_homology_h0"}),
+    Benchmark("neg_topology_gaussian", "negative", "one correlated Gaussian cloud has one component", "topological_discovery",
+              g_gauss_cloud, _neg({ClaimType.STRUCTURE}), {"algorithm": "persistent_homology_h0"}, noise_levels=(0.0,),
+              negative=True),
+    Benchmark("spatial_autocorrelation", "structure", "smooth spatial field (positive Moran's I)", "spatial_discovery",
+              g_spatial_field, s_spatial, {"algorithm": "morans_i", "target_variables": ["z"],
+                                          "configuration": {"coordinates": ["x", "y"]}}),
+    Benchmark("neg_spatial_random", "negative", "spatially independent values", "spatial_discovery", g_spatial_random,
+              _neg({ClaimType.PATTERN}), {"algorithm": "morans_i", "target_variables": ["z"],
+                                          "configuration": {"coordinates": ["x", "y"]}}, noise_levels=(0.0,), negative=True),
     Benchmark("latent_three_factors", "patterns", "3 latent factors behind 12 variables", "latent_structure_discovery", g_latent,
               s_latent, {"algorithm": "pca_parallel"}),
     Benchmark("neg_model_search_noise", "negative", "target unpredictable from features", "automated_model_discovery", g_model_noise,

@@ -65,3 +65,13 @@ algorithm call runs under `threadpoolctl` with `USDE_BLAS_THREADS` (default 1).
 ## D14. Bearer tokens with roles; auth off for local use
 `USDE_API_TOKENS="token:role:name"`, roles viewer < researcher < admin; `USDE_AUTH_REQUIRED=1` for shared
 deployments. *Revisit when* multi-tenant hosting needs OIDC; `security.auth.authenticate` is the seam.
+
+## D15. H0 component test: relative bars with a sequential mixture reference
+The original H0 test compared every bar with the longest bar of one Gaussian fitted to the whole cloud. A cloud
+made of separated clusters inflates that Gaussian, so the test found almost nothing (54 of 102 grid cases wrong,
+nearly always "1 component"). Bars are now divided by the median MST edge and tested sequentially against a
+mixture of k Gaussians fitted to the k components accepted so far: 21 of 102 wrong, nearly all conservative
+under-counts when clusters are wide, and 1 false split in 30 unimodal clouds. Two alternatives were tried and
+rejected: a divisive test with a density-normalised edge statistic (more power, but 10% false splits on uniform
+and ring-shaped clouds) and a single-Gaussian reference per rank (over-splitting). Grid script and results are
+recorded in docs/IMPLEMENTATION_STATUS.md.

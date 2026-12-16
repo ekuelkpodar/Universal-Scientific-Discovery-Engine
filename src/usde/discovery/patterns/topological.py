@@ -7,10 +7,13 @@ Algorithms
                             union-find merges components, i.e. at the edge lengths of the
                             Euclidean minimum spanning tree (Kruskal). Returns the persistence
                             diagram, the Betti-0 curve and the number of "long-lived" components:
-                            finite bars whose death exceeds the 95th percentile of the largest
-                            finite death in point clouds drawn from a single Gaussian with the
-                            same mean and covariance. Components are counted at that threshold
-                            scale; those smaller than ``min_component_size`` are reported as
+                            bars are divided by the median MST edge and tested sequentially:
+                            with k components accepted, the (k+1)-th longest bar must exceed the
+                            95th percentile of the same bar in clouds drawn from a k-component
+                            Gaussian mixture fitted to the current components (parametric
+                            bootstrap; k = 0 is one Gaussian with the data's mean and covariance).
+                            Conservative: merged clusters inflate the reference, so components can
+                            be under-counted. Components are counted at the accepted scale; those smaller than ``min_component_size`` are reported as
                             isolated points (outliers), not structure.
 ``persistent_homology_rips``  H0 and H1 of the Vietoris-Rips filtration via ripser (optional);
                             H1 bars are compared with the longest H1 bar of the same Gaussian
@@ -79,6 +82,20 @@ def union_find_components(n: int, edges: np.ndarray, deaths: np.ndarray, scale: 
     return lab
 
 
+def _mixture_reference(X: np.ndarray, labels: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Gaussian reference with one component per label (same size, mean and covariance as that group)."""
+    out = []
+    ridge = 1e-12 * (float(np.var(X)) + 1.0)
+    for g in np.unique(labels):
+        G = X[labels == g]
+        if len(G) < 3:
+            out.append(G)  # isolated points are reproduced as they are
+            continue
+        cov = np.atleast_2d(np.cov(G, rowvar=False)) + ridge * np.eye(X.shape[1])
+        out.append(rng.multivariate_normal(G.mean(axis=0), cov, size=len(G), method="svd"))
+    return np.vstack(out)
+
+
 class TopologicalDiscovery(BaseDiscoveryModule):
     descriptor = ModuleDescriptor(
         id="topological_discovery",
@@ -127,25 +144,49 @@ class TopologicalDiscovery(BaseDiscoveryModule):
         alpha = config_get(request, "alpha", 0.05, lo=1e-6, hi=0.5)
         deaths, mst_edges = h0_persistence(X)
         rng = np.random.default_rng(request.random_seed)
-        null_max = []
-        for r in range(n_null):
-            ctx.report(r / n_null, "Gaussian reference")
-            null_max.append(h0_persistence(gaussian_reference(X, rng))[0][0])
+        # Statistic: finite bars divided by the median MST edge (typical neighbour spacing); much more powerful than
+        # absolute lengths. Test: sequential parametric bootstrap. With k components accepted, the reference is a
+        # mixture of k Gaussians fitted to those components (same sizes, means and covariances); the (k+1)-th longest
+        # observed bar must exceed the 95th percentile of the (k+1)-th longest reference bar to accept another split.
+        # A component that merges several true clusters is fitted by one wide Gaussian, which makes the test
+        # conservative: it may under-count components, but it rarely invents them.
+        scale = float(np.median(deaths)) or 1.0
+        rel = deaths / scale
+        k_max = int(min(config_get(request, "max_components", 12, lo=2, hi=50), len(deaths)))
+        null_max, rank_thr, n_sig = [], [], 0
+        while n_sig < k_max:
+            cut_k = float(0.5 * (deaths[n_sig - 1] + deaths[n_sig])) if n_sig else float(deaths[0]) + 1.0
+            groups = union_find_components(n, mst_edges, deaths, cut_k)
+            ref_bars = []
+            for r in range(n_null):
+                ctx.report(min(0.95, (n_sig + r / n_null) / k_max), f"reference with {n_sig + 1} component(s)")
+                d0 = h0_persistence(_mixture_reference(X, groups, rng))[0]
+                if n_sig == 0:
+                    null_max.append(d0[0])
+                d0 = d0 / (float(np.median(d0)) or 1.0)
+                ref_bars.append(d0[n_sig] if len(d0) > n_sig else 0.0)
+            q = float(np.quantile(ref_bars, 1 - alpha))
+            rank_thr.append(q)
+            if rel[n_sig] <= q:
+                break
+            n_sig += 1
         null_max = np.asarray(null_max)
         thr = float(np.quantile(null_max, 1 - alpha))
+        cut = float(0.5 * (deaths[n_sig - 1] + deaths[n_sig])) if 0 < n_sig < len(deaths) else float(deaths[0]) + 1.0
         min_size = config_get(request, "min_component_size", max(3, int(0.02 * n)), lo=1)
-        # components at the reference threshold; tiny ones are isolated points/outliers, not structure
-        labels = union_find_components(n, mst_edges, deaths, thr)
+        # components at the accepted cut scale; tiny ones are isolated points/outliers, not structure
+        labels = union_find_components(n, mst_edges, deaths, cut)
         sizes = np.bincount(labels)
         big = np.flatnonzero(sizes >= min_size)
         n_small = int(np.sum(sizes < min_size))
-        long_lived = deaths[deaths > thr]
+        long_lived = deaths[:n_sig]
         p_top = empirical_p(float(deaths[0]), null_max)
         n_comp = max(1, len(big))
         grid = np.linspace(0, deaths[0] * 1.05, 200)
         betti0 = [int(1 + np.sum(deaths > s)) for s in grid]
         result.metrics.update(n=n, finite_bars=len(deaths), longest_finite_bar=float(deaths[0]), null_longest_bar_q=thr,
                               null_longest_bar_mean=float(null_max.mean()), p_value_longest=p_top,
+                              relative_bars=rel[: n_sig + 3].tolist(), rank_thresholds=rank_thr, cut_scale=cut,
                               n_long_lived_finite_bars=len(long_lived), n_persistent_components=n_comp,
                               component_sizes=sorted(sizes[big].tolist(), reverse=True), n_small_components=n_small,
                               min_component_size=min_size,
