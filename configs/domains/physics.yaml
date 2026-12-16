@@ -1,0 +1,15 @@
+id: physics
+name: Physics
+description: Mechanics, thermodynamics, fields and waves.
+common_modalities: [time_series, spatial, spatiotemporal, tabular]
+common_entities: [particle, body, field, wave, system]
+units_policy: required   # SI units should be declared for every measured feature
+preferred_modules: [equation_discovery, differential_equation_discovery, conservation_law_discovery, symmetry_discovery, scaling_law_discovery]
+principles: [dimensional_homogeneity, energy_conservation_closed, momentum_conservation_closed, causality, positivity_of_absolute_quantities]
+validation:
+  holdout: temporal
+  require_dimensional_consistency: true
+plausibility_constraints:
+  - "absolute temperature, mass, energy density and length are non-negative"
+  - "closed systems conserve energy and momentum"
+simulators: [harmonic_oscillator, damped_oscillator, pendulum, lorenz, heat_equation, burgers_equation, ising_2d]

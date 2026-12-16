@@ -1,0 +1,4 @@
+# Scaffolding only: the API does not yet expose /metrics (see docs/IMPLEMENTATION_STATUS.md).
+global:
+  scrape_interval: 15s
+scrape_configs: []

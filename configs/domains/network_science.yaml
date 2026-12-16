@@ -1,0 +1,15 @@
+id: network_science
+name: Network science
+description: Structure and dynamics of complex networks (integrates with UNDE when configured).
+common_modalities: [graph, temporal_graph, multilayer_graph]
+common_entities: [node, edge, community, motif, layer]
+units_policy: optional
+preferred_modules: [network_discovery, structural_discovery, propagation_discovery, emergence_discovery, multiscale_discovery]
+principles: [causality, degree_sum]
+validation:
+  holdout: node_or_edge_split
+  require_dimensional_consistency: false
+plausibility_constraints:
+  - "sum of degrees equals twice the number of edges (undirected)"
+simulators: [erdos_renyi, barabasi_albert, watts_strogatz, stochastic_block_model, configuration_model, independent_cascade, linear_threshold, percolation, kuramoto]
+external_engines: [unde]

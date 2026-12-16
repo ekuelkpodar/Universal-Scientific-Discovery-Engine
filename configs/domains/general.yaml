@@ -1,0 +1,12 @@
+id: general
+name: General science
+description: Domain-agnostic defaults.
+common_modalities: [tabular, time_series]
+common_entities: [variable, observation]
+units_policy: optional
+preferred_modules: [statistical_discovery, pattern_discovery, symbolic_regression, automated_model_discovery, anomaly_discovery]
+principles: [causality]
+validation:
+  holdout: random
+  require_dimensional_consistency: false
+plausibility_constraints: []
