@@ -83,20 +83,20 @@ Limitations:
 
 ### 5. Topological Discovery Engine — `topological_discovery` (● operational)
 
-Persistent homology of point clouds: connected components (H0, exact) and loops (H1, via ripser) that persist across scales, compared with a single-Gaussian reference.
+Persistent homology of point clouds: connected components (H0, exact) and loops (H1, via ripser) that persist across scales, compared with an elliptical one-blob-per-component reference.
 
 | algorithm | status | requires | description |
 |---|---|---|---|
-| `persistent_homology_h0` | operational | — | Union-find over the Vietoris-Rips filtration (MST deaths), persistence diagram, Betti-0 curve, Gaussian-reference null. |
+| `persistent_homology_h0` | operational | — | Union-find over the Vietoris-Rips filtration (MST deaths), persistence diagram, Betti-0 curve, sequential elliptical-reference bootstrap; only bars joining groups of at least min_component_size points are tested. |
 | `persistent_homology_rips` | unavailable | ripser | ripser persistence up to dimension 1 with the Gaussian-reference null for the longest H1 bar. |
 
 Claim types: `structure`, `null_result`
 
-Validation: single-Gaussian reference point clouds with the data's mean and covariance; bars must outlive the 95th percentile of the reference's longest bar
+Validation: sequential parametric bootstrap: the (k+1)-th size-filtered H0 bar must outlive the 95th percentile of the same bar in elliptical reference clouds fitted to the k accepted components
 
 Limitations:
 - scale- and metric-dependent
-- the null is one specific shape (a Gaussian blob)
+- the null is elliptical: skewed or curved single clusters can occasionally be split
 
 ### 6. Hierarchical Discovery Engine — `hierarchical_discovery` (● operational)
 

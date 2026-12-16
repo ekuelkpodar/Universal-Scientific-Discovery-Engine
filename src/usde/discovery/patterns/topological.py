@@ -9,12 +9,13 @@ Algorithms
                             diagram, the Betti-0 curve and the number of "long-lived" components:
                             bars are divided by the median MST edge and tested sequentially:
                             with k components accepted, the (k+1)-th longest bar must exceed the
-                            95th percentile of the same bar in clouds drawn from a k-component
-                            Gaussian mixture fitted to the current components (parametric
-                            bootstrap; k = 0 is one Gaussian with the data's mean and covariance).
-                            Conservative: merged clusters inflate the reference, so components can
-                            be under-counted. Components are counted at the accepted scale; those smaller than ``min_component_size`` are reported as
-                            isolated points (outliers), not structure.
+                            95th percentile of the same bar in reference clouds with one elliptical
+                            blob per current component (that component's mean, covariance and
+                            bootstrapped Mahalanobis radii, random directions; k = 0 is one blob for
+                            the whole cloud). Only bars joining two groups of at least
+                            ``min_component_size`` points are tested, so isolated tail points do not
+                            count. Components are counted at the accepted scale; groups smaller than
+                            ``min_component_size`` are reported as isolated points (outliers).
 ``persistent_homology_rips``  H0 and H1 of the Vietoris-Rips filtration via ripser (optional);
                             H1 bars are compared with the longest H1 bar of the same Gaussian
                             reference.
@@ -22,9 +23,10 @@ Algorithms
 Assumptions and limitations
 ---------------------------
 Persistence is computed on (optionally standardised) Euclidean coordinates; results depend on
-the metric and scaling. The Gaussian reference is a "no topology beyond one blob" null; it is
-conservative for heavy-tailed data (outliers create long H0 bars in the null as well) and does
-not test against other shapes. Topological features describe the sample's shape, not the
+the metric and scaling. The reference is a "one elliptical blob per component" null: it keeps
+each component's tail weight but not skewness or other shapes, so strongly skewed or curved
+single clusters can occasionally be split. The test is calibrated at level ``alpha`` (see
+docs/SCIENTIFIC_VALIDATION.md for the measured false-positive rate). Topological features describe the sample's shape, not the
 mechanism producing it.
 """
 
@@ -82,8 +84,37 @@ def union_find_components(n: int, edges: np.ndarray, deaths: np.ndarray, scale: 
     return lab
 
 
+def size_filtered_bars(n: int, edges: np.ndarray, deaths: np.ndarray, min_size: int) -> np.ndarray:
+    """Deaths (descending) of the H0 bars whose merge joins two groups of at least ``min_size`` points each.
+
+    A single outlying point (or a handful) far from the bulk produces a long H0 bar; such bars say nothing about
+    components of real size. Filtering on the smaller side of each merge removes them from both the data and the
+    reference, so the bootstrap still compares like with like.
+    """
+    parent = np.arange(n)
+    size = np.ones(n, dtype=int)
+
+    def find(a: int) -> int:
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    keep = np.zeros(len(deaths), dtype=bool)
+    for idx in range(len(deaths) - 1, -1, -1):  # ascending edge length = Kruskal order
+        ri, rj = find(int(edges[idx, 0])), find(int(edges[idx, 1]))
+        if ri == rj:
+            continue
+        keep[idx] = min(size[ri], size[rj]) >= min_size
+        if size[ri] < size[rj]:
+            ri, rj = rj, ri
+        parent[rj] = ri
+        size[ri] += size[rj]
+    return deaths[keep]
+
+
 def _mixture_reference(X: np.ndarray, labels: np.ndarray, rng: np.random.Generator) -> np.ndarray:
-    """Gaussian reference with one component per label (same size, mean and covariance as that group)."""
+    """Reference cloud with one elliptical blob per label (same size, mean, covariance and radial distribution)."""
     out = []
     ridge = 1e-12 * (float(np.var(X)) + 1.0)
     for g in np.unique(labels):
@@ -91,8 +122,18 @@ def _mixture_reference(X: np.ndarray, labels: np.ndarray, rng: np.random.Generat
         if len(G) < 3:
             out.append(G)  # isolated points are reproduced as they are
             continue
+        mu = G.mean(axis=0)
         cov = np.atleast_2d(np.cov(G, rowvar=False)) + ridge * np.eye(X.shape[1])
-        out.append(rng.multivariate_normal(G.mean(axis=0), cov, size=len(G), method="svd"))
+        # Elliptical reference: the group's own Mahalanobis radii (so heavy tails are reproduced) in uniformly random
+        # directions, mapped back through the covariance. One connected, unimodal-in-direction blob per group.
+        w, V = np.linalg.eigh(cov)
+        w = np.clip(w, ridge, None)
+        root = V @ np.diag(np.sqrt(w))
+        Z = (G - mu) @ V @ np.diag(1.0 / np.sqrt(w))
+        radii = np.linalg.norm(Z, axis=1)
+        U = rng.standard_normal(Z.shape)
+        U /= np.linalg.norm(U, axis=1, keepdims=True) + 1e-300
+        out.append(mu + (U * rng.choice(radii, size=len(radii), replace=True)[:, None]) @ root.T)
     return np.vstack(out)
 
 
@@ -103,15 +144,17 @@ class TopologicalDiscovery(BaseDiscoveryModule):
         name="Topological Discovery Engine",
         category="pattern_and_structure",
         description="Persistent homology of point clouds: connected components (H0, exact) and loops (H1, via ripser) "
-                    "that persist across scales, compared with a single-Gaussian reference.",
+                    "that persist across scales, compared with an elliptical one-blob-per-component reference.",
         status=ModuleStatus.OPERATIONAL,
         modalities=["tabular", "point_cloud"],
         algorithms=[
             algo("persistent_homology_h0", "Exact H0 persistent homology", "Union-find over the Vietoris-Rips filtration "
-                 "(MST deaths), persistence diagram, Betti-0 curve, Gaussian-reference null.",
+                 "(MST deaths), persistence diagram, Betti-0 curve, sequential elliptical-reference bootstrap; only bars "
+                 "joining groups of at least min_component_size points are tested.",
                  references=["Edelsbrunner, Letscher & Zomorodian (2002) Discrete Comput. Geom. 28:511",
                              "Carlsson (2009) Bull. AMS 46:255"],
-                 parameters={"standardize": {"type": "bool", "default": True}, "n_null": {"type": "int", "default": 19},
+                 parameters={"standardize": {"type": "bool", "default": True}, "n_null": {"type": "int", "default": 99},
+                             "min_component_size": {"type": "int", "default": "max(5, 2% of n)"},
                              "alpha": {"type": "float", "default": 0.05}},
                  limitations=["O(n^2) memory; at most 3000 points", "dimension 0 only"]),
             algo("persistent_homology_rips", "Vietoris-Rips H0/H1 (ripser)", "ripser persistence up to dimension 1 with the "
@@ -122,9 +165,11 @@ class TopologicalDiscovery(BaseDiscoveryModule):
         ],
         input_schema={"feature_variables": "coordinate columns (default all numeric)"},
         output_claim_types=[ClaimType.STRUCTURE, ClaimType.NULL_RESULT],
-        validation_methodology="single-Gaussian reference point clouds with the data's mean and covariance; bars must outlive "
-                               "the 95th percentile of the reference's longest bar",
-        limitations=["scale- and metric-dependent", "the null is one specific shape (a Gaussian blob)"],
+        validation_methodology="sequential parametric bootstrap: the (k+1)-th size-filtered H0 bar must outlive the "
+                               "95th percentile of the same bar in elliptical reference clouds fitted to the k accepted "
+                               "components",
+        limitations=["scale- and metric-dependent", "the null is elliptical: skewed or curved single clusters can "
+                     "occasionally be split"],
         references=["Ghrist (2008) Bull. AMS 45:61"],
         resources=ResourceRequirements(typical_runtime_s=2),
         visualizations=["persistence_diagram", "betti_curve"],
@@ -140,31 +185,35 @@ class TopologicalDiscovery(BaseDiscoveryModule):
                                      result: DiscoveryResult) -> None:
         X, names = self._points(request, frame, 3000)
         n = len(X)
-        n_null = config_get(request, "n_null", 19, lo=5, hi=999)
+        n_null = config_get(request, "n_null", 99, lo=5, hi=999)
         alpha = config_get(request, "alpha", 0.05, lo=1e-6, hi=0.5)
         deaths, mst_edges = h0_persistence(X)
         rng = np.random.default_rng(request.random_seed)
         # Statistic: finite bars divided by the median MST edge (typical neighbour spacing); much more powerful than
         # absolute lengths. Test: sequential parametric bootstrap. With k components accepted, the reference is a
-        # mixture of k Gaussians fitted to those components (same sizes, means and covariances); the (k+1)-th longest
-        # observed bar must exceed the 95th percentile of the (k+1)-th longest reference bar to accept another split.
-        # A component that merges several true clusters is fitted by one wide Gaussian, which makes the test
-        # conservative: it may under-count components, but it rarely invents them.
+        # set of k elliptical blobs fitted to those components (sizes, means, covariances and bootstrapped Mahalanobis
+        # radii, so tail weight matches the data); the (k+1)-th longest observed bar must exceed the 95th percentile of
+        # the (k+1)-th longest reference bar to accept another split.
+        # Only bars that join two groups of at least ``min_size`` points are tested (see size_filtered_bars): long
+        # bars of isolated tail points would otherwise inflate the reference thresholds.
+        min_size = config_get(request, "min_component_size", max(5, int(0.02 * n)), lo=1)
         scale = float(np.median(deaths)) or 1.0
-        rel = deaths / scale
-        k_max = int(min(config_get(request, "max_components", 12, lo=2, hi=50), len(deaths)))
+        fbars = size_filtered_bars(n, mst_edges, deaths, min_size)
+        rel = fbars / scale
+        k_max = int(min(config_get(request, "max_components", 12, lo=2, hi=50), len(fbars)))
         null_max, rank_thr, n_sig = [], [], 0
         while n_sig < k_max:
-            cut_k = float(0.5 * (deaths[n_sig - 1] + deaths[n_sig])) if n_sig else float(deaths[0]) + 1.0
+            cut_k = float(0.5 * (fbars[n_sig - 1] + fbars[n_sig])) if n_sig else float(deaths[0]) + 1.0
             groups = union_find_components(n, mst_edges, deaths, cut_k)
             ref_bars = []
             for r in range(n_null):
                 ctx.report(min(0.95, (n_sig + r / n_null) / k_max), f"reference with {n_sig + 1} component(s)")
-                d0 = h0_persistence(_mixture_reference(X, groups, rng))[0]
+                R = _mixture_reference(X, groups, rng)
+                d0, e0 = h0_persistence(R)
                 if n_sig == 0:
                     null_max.append(d0[0])
-                d0 = d0 / (float(np.median(d0)) or 1.0)
-                ref_bars.append(d0[n_sig] if len(d0) > n_sig else 0.0)
+                f0 = size_filtered_bars(len(R), e0, d0, min_size) / (float(np.median(d0)) or 1.0)
+                ref_bars.append(f0[n_sig] if len(f0) > n_sig else 0.0)
             q = float(np.quantile(ref_bars, 1 - alpha))
             rank_thr.append(q)
             if rel[n_sig] <= q:
@@ -172,14 +221,19 @@ class TopologicalDiscovery(BaseDiscoveryModule):
             n_sig += 1
         null_max = np.asarray(null_max)
         thr = float(np.quantile(null_max, 1 - alpha))
-        cut = float(0.5 * (deaths[n_sig - 1] + deaths[n_sig])) if 0 < n_sig < len(deaths) else float(deaths[0]) + 1.0
-        min_size = config_get(request, "min_component_size", max(3, int(0.02 * n)), lo=1)
+        if n_sig == 0:
+            cut = float(deaths[0]) + 1.0
+        elif n_sig < len(fbars):
+            cut = float(0.5 * (fbars[n_sig - 1] + fbars[n_sig]))
+        else:  # every filtered bar accepted: cut just below the shortest of them
+            shorter = deaths[deaths < fbars[n_sig - 1]]
+            cut = float(0.5 * (fbars[n_sig - 1] + (shorter.max() if len(shorter) else 0.0)))
         # components at the accepted cut scale; tiny ones are isolated points/outliers, not structure
         labels = union_find_components(n, mst_edges, deaths, cut)
         sizes = np.bincount(labels)
         big = np.flatnonzero(sizes >= min_size)
         n_small = int(np.sum(sizes < min_size))
-        long_lived = deaths[:n_sig]
+        long_lived = fbars[:n_sig]
         p_top = empirical_p(float(deaths[0]), null_max)
         n_comp = max(1, len(big))
         grid = np.linspace(0, deaths[0] * 1.05, 200)

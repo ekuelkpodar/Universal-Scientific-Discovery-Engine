@@ -10,16 +10,18 @@ numbers after further changes.
 | Check | Command | Result |
 |---|---|---|
 | Lint | `.venv/bin/ruff check src tests scripts` | clean |
-| Test suite | `.venv/bin/python -m pytest -q` | **287 passed, 4 skipped** in 88 s (the 4 skips are the UNDE tests, which need `USDE_UNDE_PYTHON`) |
+| Test suite | `.venv/bin/python -m pytest -q` | **291 passed, 4 skipped** in 118 s (the 4 skips are the UNDE tests, which need `USDE_UNDE_PYTHON`) |
 | UNDE integration (real UNDE 0.1.0 in its own venv) | `USDE_UNDE_PYTHON=<unde-venv>/bin/python pytest tests/integration/test_unde.py` | 4 passed (model catalog, single + ensemble SIR, β sweep across the epidemic threshold, API route) |
-| Benchmark matrix | `usde benchmark run --full --seeds 0,1,2 --out benchmarks/reports/latest.json` | **209 / 210 cells pass**: 47 benchmarks, recovery rate 0.994, negative-control pass rate 1.000, 55 s |
+| Benchmark matrix | `usde benchmark run --full --seeds 0,1,2 --out benchmarks/reports/latest.json` | **210 / 210 cells pass**: 47 benchmarks, recovery rate 1.000, negative-control pass rate 1.000, 63 s |
 | Health check | `usde doctor` | healthy; registry reports 34 operational, 4 experimental, 2 partial modules |
 | Web app | `cd apps/web && npx tsc --noEmit && npm run lint && npm test && npm run build` | all pass (5 unit tests); production build succeeds |
 | Web app against the live API | Playwright script (kept outside the repository) driving `next start` + `usde serve` | demo load, discovery runs with claims rendered, SSE progress, knowledge graph, workflow with human approval + resume, simulation, benchmarks, report + export zip, claim status change; no console errors |
 | Docs generation | `python scripts/gen_docs.py` | regenerates MODULE_CATALOG, CAPABILITY_MATRIX, SIMULATION_MODELS, BENCHMARKS |
 
-The single failing benchmark cell is `topology_three_components` at noise 0.05, seed 0: the module reports 2
-components instead of 3. This is the known conservative bias described below, kept visible on purpose.
+An earlier run of this matrix failed one cell: `topology_three_components` at noise 0.05, seed 0, which reported 2
+components instead of 3. This failed CI on PR #1. The detector was fixed rather than the gate relaxed (see
+DECISIONS D16). Over seeds 0–39 the topology benchmarks now pass 80/80 recovery cells, and the Gaussian negative
+control gives 1 false split in 40, within the test's 5% level.
 
 The per-cell report is `benchmarks/reports/latest.json` (environment and source revision are recorded in it), and its
 rendering is `docs/BENCHMARKS.md`.
@@ -81,10 +83,11 @@ updated to match.
 
 ## Known limitations (honest status)
 
-- **Topological component counting under-counts at higher noise.** It uses an H0 persistence test against a
-  sequential Gaussian-mixture reference. In a grid of 102 configurations
-  (`python scripts/validation_topology_grid.py`) it got 21 wrong, mostly under-counts, against 54 for the original
-  rank-wise test. It is conservative by design: it prefers missing a component to inventing one.
+- **Topological component counting is a 5%-level test, not a zero-error one.** In the grid of 102 configurations
+  (`python scripts/validation_topology_grid.py`) it gets 3 wrong, against 20 for D15 and 54 for the original.
+  All three are false splits of single-cluster clouds (about 6% of 48). The elliptical reference keeps each
+  cluster's tail weight but not its skewness or curvature, so strongly skewed single clusters are the most likely
+  to be split.
 - **Largest Lyapunov exponent overshoots on Lorenz:** estimates of 1.3–1.4 against the true 0.906. Chaos is detected
   correctly and the AR(1) negative control passes, but the magnitude is not reliable.
 - **Ising critical temperature** estimates carry finite-size bias.
@@ -111,8 +114,9 @@ updated to match.
 
 1. Install the optional extras in a separate environment (`pip install -e '.[symbolic,dynamics,bayes,causal,topology]'`)
    and re-run the benchmark matrix to compare with the reference packages.
-2. Topology: try a bootstrap-calibrated reference for the higher-noise regime. Track it with
-   `scripts/validation_topology_grid.py` and do not loosen the negative control.
+2. Topology: the reference keeps tail weight but not skewness or curvature. A skew-aware reference would cut
+   the remaining false splits. Track it with `scripts/validation_topology_grid.py` and do not loosen the
+   negative control.
 3. Lyapunov estimator: add a Rosenstein fit-window selector with a held-out check against known systems.
 4. Add the `/metrics` endpoint and a persistent job queue (e.g. a database-backed queue) for multi-process
    deployments.

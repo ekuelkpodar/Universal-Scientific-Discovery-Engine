@@ -1,7 +1,7 @@
 {
-  "id": "bench_7165b6e8ad3e4a16",
-  "created_at": "2026-12-16T18:12:05.721742+00:00",
-  "source_version": "f12bc09a1f4c8dcd657e8baa6c0a3fdf6b51a28c+dirty",
+  "id": "bench_eae87023c5604222",
+  "created_at": "2026-12-16T19:13:36.401179+00:00",
+  "source_version": "ac7aff72e3c6bab0939e8c30d816298a869d2133+dirty",
   "environment": {
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
@@ -16,11 +16,11 @@
   ],
   "summary": {
     "cells": 210,
-    "passed": 209,
-    "failed": 1,
+    "passed": 210,
+    "failed": 0,
     "errors": 0,
     "skipped": 0,
-    "recovery_rate": 0.9939393939393939,
+    "recovery_rate": 1.0,
     "negative_control_pass_rate": 1.0
   },
   "cells": [
@@ -37,7 +37,7 @@
         "expression": "2.50000000005869*x**2 - 1.08637179352229e-9*x - 1.00000000000532"
       },
       "status": "succeeded",
-      "runtime_s": 0.498
+      "runtime_s": 0.478
     },
     {
       "benchmark": "sr_quadratic",
@@ -52,7 +52,7 @@
         "expression": "2.50000000002266*x**2 - 2.57179541707512e-10*x - 1.00000000004031"
       },
       "status": "succeeded",
-      "runtime_s": 0.355
+      "runtime_s": 0.347
     },
     {
       "benchmark": "sr_quadratic",
@@ -67,7 +67,7 @@
         "expression": "2.49999999997093*x**2 - 7.50940139207501e-10*x - 0.999999999894152"
       },
       "status": "succeeded",
-      "runtime_s": 0.336
+      "runtime_s": 0.334
     },
     {
       "benchmark": "sr_quadratic",
@@ -82,7 +82,7 @@
         "expression": "2.49517599701566*x**2 + 0.00844582149283117*x - 1.01257977405658"
       },
       "status": "succeeded",
-      "runtime_s": 0.232
+      "runtime_s": 0.222
     },
     {
       "benchmark": "sr_quadratic",
@@ -97,7 +97,7 @@
         "expression": "19228.2970072236 - 19229.3453700137*sin(0.0161482561320888*x + 1.57076320541446)"
       },
       "status": "succeeded",
-      "runtime_s": 0.385
+      "runtime_s": 0.364
     },
     {
       "benchmark": "sr_quadratic",
@@ -112,7 +112,7 @@
         "expression": "2.51415890791638*x**2 + 0.00104547635276353*x - 1.06702942713487"
       },
       "status": "succeeded",
-      "runtime_s": 0.28
+      "runtime_s": 0.273
     },
     {
       "benchmark": "sr_sine",
@@ -127,7 +127,7 @@
         "expression": "3.0*sin(1.5*x + 0.3)"
       },
       "status": "succeeded",
-      "runtime_s": 0.222
+      "runtime_s": 0.218
     },
     {
       "benchmark": "sr_sine",
@@ -142,7 +142,7 @@
         "expression": "3.0*sin(1.5*x + 0.3)"
       },
       "status": "succeeded",
-      "runtime_s": 0.146
+      "runtime_s": 0.143
     },
     {
       "benchmark": "sr_sine",
@@ -157,7 +157,7 @@
         "expression": "-3.00000000040626*sin(1.50000000006566*x + 3.44159265362272) - 5.96871694561994e-10"
       },
       "status": "succeeded",
-      "runtime_s": 0.35
+      "runtime_s": 0.345
     },
     {
       "benchmark": "sr_sine",
@@ -172,7 +172,7 @@
         "expression": "3.00725393410097*sin(1.49737293365477*x + 0.294619548770918)"
       },
       "status": "succeeded",
-      "runtime_s": 0.219
+      "runtime_s": 0.206
     },
     {
       "benchmark": "sr_sine",
@@ -187,7 +187,7 @@
         "expression": "-2.9983583759859*sin(1.49979512712137*x + 3.44807599790875)"
       },
       "status": "succeeded",
-      "runtime_s": 0.165
+      "runtime_s": 0.157
     },
     {
       "benchmark": "sr_sine",
@@ -202,7 +202,7 @@
         "expression": "3.00285430393646*sin(1.50291731342848*x + 0.293699917047455)"
       },
       "status": "succeeded",
-      "runtime_s": 0.332
+      "runtime_s": 0.313
     },
     {
       "benchmark": "sr_kepler",
@@ -217,7 +217,7 @@
         "expression": "1.0*x**1.5"
       },
       "status": "succeeded",
-      "runtime_s": 0.351
+      "runtime_s": 0.342
     },
     {
       "benchmark": "sr_kepler",
@@ -232,7 +232,7 @@
         "expression": "1.0*x**1.5"
       },
       "status": "succeeded",
-      "runtime_s": 0.288
+      "runtime_s": 0.277
     },
     {
       "benchmark": "sr_kepler",
@@ -247,7 +247,7 @@
         "expression": "1.0*x**1.5"
       },
       "status": "succeeded",
-      "runtime_s": 0.299
+      "runtime_s": 0.287
     },
     {
       "benchmark": "sr_kepler",
@@ -262,7 +262,7 @@
         "expression": "0.98683793269174*x**1.50379742573104"
       },
       "status": "succeeded",
-      "runtime_s": 0.345
+      "runtime_s": 0.335
     },
     {
       "benchmark": "sr_kepler",
@@ -277,7 +277,7 @@
         "expression": "0.979088056629211*x**1.50581104338507"
       },
       "status": "succeeded",
-      "runtime_s": 0.287
+      "runtime_s": 0.276
     },
     {
       "benchmark": "sr_kepler",
@@ -292,7 +292,7 @@
         "expression": "0.955988579661006*x**1.51383662800715"
       },
       "status": "succeeded",
-      "runtime_s": 0.317
+      "runtime_s": 0.309
     },
     {
       "benchmark": "sr_exp_decay",
@@ -307,7 +307,7 @@
         "expression": "5.0*exp(-0.7*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.493
+      "runtime_s": 0.48
     },
     {
       "benchmark": "sr_exp_decay",
@@ -322,7 +322,7 @@
         "expression": "5.0*exp(-0.7*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.476
+      "runtime_s": 0.466
     },
     {
       "benchmark": "sr_exp_decay",
@@ -337,7 +337,7 @@
         "expression": "5.0*exp(-0.7*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.523
+      "runtime_s": 0.512
     },
     {
       "benchmark": "sr_exp_decay",
@@ -352,7 +352,7 @@
         "expression": "4.99550563194606*exp(-0.702926647963635*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.387
+      "runtime_s": 0.378
     },
     {
       "benchmark": "sr_exp_decay",
@@ -367,7 +367,7 @@
         "expression": "5.0171487920584*exp(-0.704849585373589*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.553
+      "runtime_s": 0.546
     },
     {
       "benchmark": "sr_exp_decay",
@@ -382,7 +382,7 @@
         "expression": "5.01114004683506*exp(-0.704353466402914*x)"
       },
       "status": "succeeded",
-      "runtime_s": 0.599
+      "runtime_s": 0.578
     },
     {
       "benchmark": "sr_multivariate",
@@ -397,7 +397,7 @@
         "expression": "0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.032
+      "runtime_s": 0.03
     },
     {
       "benchmark": "sr_multivariate",
@@ -412,7 +412,7 @@
         "expression": "0.5*x1*x2 + 2.0*x1 - 1.0*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.029
+      "runtime_s": 0.027
     },
     {
       "benchmark": "sr_multivariate",
@@ -427,7 +427,7 @@
         "expression": "0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.029
+      "runtime_s": 0.028
     },
     {
       "benchmark": "sr_multivariate",
@@ -442,7 +442,7 @@
         "expression": "0.489367564521879*x1*x2 + 1.99732775429018*x1 - 0.997454335400012*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.047
+      "runtime_s": 0.044
     },
     {
       "benchmark": "sr_multivariate",
@@ -457,7 +457,7 @@
         "expression": "0.493350398827875*x1*x2 + 2.00141908922829*x1 - 1.00265980392916*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.053
+      "runtime_s": 0.05
     },
     {
       "benchmark": "sr_multivariate",
@@ -472,7 +472,7 @@
         "expression": "0.504802163889557*x1*x2 + 1.99336141853913*x1 - 0.996199425337793*x2**2"
       },
       "status": "succeeded",
-      "runtime_s": 0.054
+      "runtime_s": 0.049
     },
     {
       "benchmark": "neg_sr_noise",
@@ -487,7 +487,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.306
+      "runtime_s": 0.299
     },
     {
       "benchmark": "neg_sr_noise",
@@ -502,7 +502,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.306
+      "runtime_s": 0.3
     },
     {
       "benchmark": "neg_sr_noise",
@@ -517,7 +517,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.349
+      "runtime_s": 0.339
     },
     {
       "benchmark": "neg_sr_noise",
@@ -532,7 +532,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.275
+      "runtime_s": 0.264
     },
     {
       "benchmark": "neg_sr_noise",
@@ -547,7 +547,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.269
+      "runtime_s": 0.265
     },
     {
       "benchmark": "neg_sr_noise",
@@ -562,7 +562,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.308
+      "runtime_s": 0.299
     },
     {
       "benchmark": "implicit_ideal_gas",
@@ -577,7 +577,7 @@
         "extra": []
       },
       "status": "succeeded",
-      "runtime_s": 0.013
+      "runtime_s": 0.012
     },
     {
       "benchmark": "implicit_ideal_gas",
@@ -592,7 +592,7 @@
         "extra": []
       },
       "status": "succeeded",
-      "runtime_s": 0.011
+      "runtime_s": 0.01
     },
     {
       "benchmark": "implicit_ideal_gas",
@@ -607,7 +607,7 @@
         "extra": []
       },
       "status": "succeeded",
-      "runtime_s": 0.011
+      "runtime_s": 0.01
     },
     {
       "benchmark": "implicit_ideal_gas",
@@ -672,7 +672,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.041
+      "runtime_s": 0.038
     },
     {
       "benchmark": "ode_logistic",
@@ -692,7 +692,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.039
+      "runtime_s": 0.035
     },
     {
       "benchmark": "ode_logistic",
@@ -712,7 +712,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.036
+      "runtime_s": 0.035
     },
     {
       "benchmark": "ode_logistic",
@@ -732,7 +732,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.037
+      "runtime_s": 0.036
     },
     {
       "benchmark": "ode_logistic",
@@ -752,7 +752,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.038
+      "runtime_s": 0.036
     },
     {
       "benchmark": "ode_logistic",
@@ -772,7 +772,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.038
+      "runtime_s": 0.036
     },
     {
       "benchmark": "ode_oscillator",
@@ -794,7 +794,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.062
+      "runtime_s": 0.057
     },
     {
       "benchmark": "ode_oscillator",
@@ -816,7 +816,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.058
+      "runtime_s": 0.06
     },
     {
       "benchmark": "ode_oscillator",
@@ -860,7 +860,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.06
+      "runtime_s": 0.058
     },
     {
       "benchmark": "ode_oscillator",
@@ -882,7 +882,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.061
+      "runtime_s": 0.058
     },
     {
       "benchmark": "ode_oscillator",
@@ -904,7 +904,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.066
+      "runtime_s": 0.063
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -926,7 +926,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.055
+      "runtime_s": 0.052
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -948,7 +948,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.052
+      "runtime_s": 0.05
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -970,7 +970,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.052
+      "runtime_s": 0.05
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -992,7 +992,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.057
+      "runtime_s": 0.055
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -1014,7 +1014,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.058
+      "runtime_s": 0.056
     },
     {
       "benchmark": "ode_lotka_volterra",
@@ -1036,7 +1036,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.06
+      "runtime_s": 0.057
     },
     {
       "benchmark": "ode_lorenz",
@@ -1060,7 +1060,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.205
+      "runtime_s": 0.203
     },
     {
       "benchmark": "ode_lorenz",
@@ -1084,7 +1084,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.205
+      "runtime_s": 0.197
     },
     {
       "benchmark": "ode_lorenz",
@@ -1108,7 +1108,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.219
+      "runtime_s": 0.199
     },
     {
       "benchmark": "ode_lorenz",
@@ -1132,7 +1132,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.214
+      "runtime_s": 0.211
     },
     {
       "benchmark": "ode_lorenz",
@@ -1156,7 +1156,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.217
+      "runtime_s": 0.208
     },
     {
       "benchmark": "ode_lorenz",
@@ -1180,7 +1180,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.214
+      "runtime_s": 0.215
     },
     {
       "benchmark": "pde_heat",
@@ -1196,28 +1196,12 @@
         "extra_terms": 0
       },
       "status": "succeeded",
-      "runtime_s": 0.064
+      "runtime_s": 0.06
     },
     {
       "benchmark": "pde_heat",
       "module": "differential_equation_discovery",
       "seed": 1,
-      "noise": 0.0,
-      "negative": false,
-      "outcome": "pass",
-      "score": {
-        "passed": true,
-        "D_hat": 0.20266284496616985,
-        "rel_error": 0.01331422483084918,
-        "extra_terms": 0
-      },
-      "status": "succeeded",
-      "runtime_s": 0.062
-    },
-    {
-      "benchmark": "pde_heat",
-      "module": "differential_equation_discovery",
-      "seed": 2,
       "noise": 0.0,
       "negative": false,
       "outcome": "pass",
@@ -1231,6 +1215,22 @@
       "runtime_s": 0.061
     },
     {
+      "benchmark": "pde_heat",
+      "module": "differential_equation_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "D_hat": 0.20266284496616985,
+        "rel_error": 0.01331422483084918,
+        "extra_terms": 0
+      },
+      "status": "succeeded",
+      "runtime_s": 0.059
+    },
+    {
       "benchmark": "neg_ode_random_walk",
       "module": "differential_equation_discovery",
       "seed": 0,
@@ -1243,7 +1243,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.034
+      "runtime_s": 0.033
     },
     {
       "benchmark": "neg_ode_random_walk",
@@ -1258,7 +1258,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.031
+      "runtime_s": 0.03
     },
     {
       "benchmark": "neg_ode_random_walk",
@@ -1273,7 +1273,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.033
+      "runtime_s": 0.032
     },
     {
       "benchmark": "neg_ode_random_walk",
@@ -1288,7 +1288,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.033
+      "runtime_s": 0.032
     },
     {
       "benchmark": "neg_ode_random_walk",
@@ -1318,7 +1318,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.032
+      "runtime_s": 0.033
     },
     {
       "benchmark": "conservation_sir",
@@ -1337,7 +1337,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.009
+      "runtime_s": 0.007
     },
     {
       "benchmark": "conservation_sir",
@@ -1375,7 +1375,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.007
+      "runtime_s": 0.006
     },
     {
       "benchmark": "conservation_sir",
@@ -1394,7 +1394,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.007
+      "runtime_s": 0.006
     },
     {
       "benchmark": "conservation_sir",
@@ -1447,7 +1447,7 @@
         "extra_terms": []
       },
       "status": "succeeded",
-      "runtime_s": 0.018
+      "runtime_s": 0.017
     },
     {
       "benchmark": "invariant_energy",
@@ -1477,7 +1477,7 @@
         "extra_terms": []
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.014
     },
     {
       "benchmark": "invariant_energy",
@@ -1536,7 +1536,7 @@
         "exponent": 0.7498439677021147
       },
       "status": "succeeded",
-      "runtime_s": 0.014
+      "runtime_s": 0.013
     },
     {
       "benchmark": "scaling_allometric",
@@ -1550,7 +1550,7 @@
         "exponent": 0.7501405662207061
       },
       "status": "succeeded",
-      "runtime_s": 0.014
+      "runtime_s": 0.013
     },
     {
       "benchmark": "scaling_allometric",
@@ -1578,7 +1578,7 @@
         "exponent": 0.749063806212687
       },
       "status": "succeeded",
-      "runtime_s": 0.014
+      "runtime_s": 0.013
     },
     {
       "benchmark": "scaling_allometric",
@@ -1606,7 +1606,7 @@
         "exponent": 0.7490381686038635
       },
       "status": "succeeded",
-      "runtime_s": 0.013
+      "runtime_s": 0.012
     },
     {
       "benchmark": "scaling_powerlaw_tail",
@@ -1620,7 +1620,7 @@
         "alpha": 2.5165092342627116
       },
       "status": "succeeded",
-      "runtime_s": 0.449
+      "runtime_s": 0.457
     },
     {
       "benchmark": "scaling_powerlaw_tail",
@@ -1634,7 +1634,7 @@
         "alpha": 2.5042217269349827
       },
       "status": "succeeded",
-      "runtime_s": 0.47
+      "runtime_s": 0.466
     },
     {
       "benchmark": "scaling_powerlaw_tail",
@@ -1648,7 +1648,7 @@
         "alpha": 2.462271012643532
       },
       "status": "succeeded",
-      "runtime_s": 0.454
+      "runtime_s": 0.447
     },
     {
       "benchmark": "causal_collider_pc",
@@ -1708,7 +1708,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.005
+      "runtime_s": 0.006
     },
     {
       "benchmark": "causal_collider_pc",
@@ -1782,7 +1782,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.004
+      "runtime_s": 0.005
     },
     {
       "benchmark": "causal_granger",
@@ -1804,7 +1804,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.004
+      "runtime_s": 0.005
     },
     {
       "benchmark": "neg_causal_independent",
@@ -1819,7 +1819,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.003
+      "runtime_s": 0.004
     },
     {
       "benchmark": "neg_causal_independent",
@@ -1834,7 +1834,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.003
+      "runtime_s": 0.004
     },
     {
       "benchmark": "neg_causal_independent",
@@ -1849,7 +1849,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.003
+      "runtime_s": 0.004
     },
     {
       "benchmark": "backdoor_ate",
@@ -1863,7 +1863,7 @@
         "ate": 2.0077077607753644
       },
       "status": "succeeded",
-      "runtime_s": 0.032
+      "runtime_s": 0.031
     },
     {
       "benchmark": "backdoor_ate",
@@ -1877,7 +1877,7 @@
         "ate": 2.0074711235093345
       },
       "status": "succeeded",
-      "runtime_s": 0.03
+      "runtime_s": 0.029
     },
     {
       "benchmark": "backdoor_ate",
@@ -1910,31 +1910,12 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.74
+      "runtime_s": 0.738
     },
     {
       "benchmark": "dependency_nonlinear",
       "module": "dependency_discovery",
       "seed": 1,
-      "noise": 0.0,
-      "negative": false,
-      "outcome": "pass",
-      "score": {
-        "passed": true,
-        "found": [
-          [
-            "x",
-            "y"
-          ]
-        ]
-      },
-      "status": "succeeded",
-      "runtime_s": 0.733
-    },
-    {
-      "benchmark": "dependency_nonlinear",
-      "module": "dependency_discovery",
-      "seed": 2,
       "noise": 0.0,
       "negative": false,
       "outcome": "pass",
@@ -1951,6 +1932,25 @@
       "runtime_s": 0.734
     },
     {
+      "benchmark": "dependency_nonlinear",
+      "module": "dependency_discovery",
+      "seed": 2,
+      "noise": 0.0,
+      "negative": false,
+      "outcome": "pass",
+      "score": {
+        "passed": true,
+        "found": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "status": "succeeded",
+      "runtime_s": 0.735
+    },
+    {
       "benchmark": "stat_associations_fdr",
       "module": "statistical_discovery",
       "seed": 0,
@@ -1963,7 +1963,7 @@
         "false_positives": 0
       },
       "status": "succeeded",
-      "runtime_s": 0.162
+      "runtime_s": 0.165
     },
     {
       "benchmark": "stat_associations_fdr",
@@ -1978,7 +1978,7 @@
         "false_positives": 0
       },
       "status": "succeeded",
-      "runtime_s": 0.158
+      "runtime_s": 0.16
     },
     {
       "benchmark": "stat_associations_fdr",
@@ -1993,7 +1993,7 @@
         "false_positives": 0
       },
       "status": "succeeded",
-      "runtime_s": 0.158
+      "runtime_s": 0.16
     },
     {
       "benchmark": "neg_stat_noise",
@@ -2038,7 +2038,7 @@
         "status": "succeeded"
       },
       "status": "succeeded",
-      "runtime_s": 0.08
+      "runtime_s": 0.082
     },
     {
       "benchmark": "network_partial_corr",
@@ -2259,7 +2259,7 @@
         "k": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.743
+      "runtime_s": 0.767
     },
     {
       "benchmark": "clusters_three",
@@ -2273,7 +2273,7 @@
         "k": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.717
+      "runtime_s": 0.75
     },
     {
       "benchmark": "clusters_three",
@@ -2287,7 +2287,7 @@
         "k": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.718
+      "runtime_s": 0.74
     },
     {
       "benchmark": "clusters_three",
@@ -2301,7 +2301,7 @@
         "k": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.747
+      "runtime_s": 0.762
     },
     {
       "benchmark": "clusters_three",
@@ -2315,7 +2315,7 @@
         "k": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.737
+      "runtime_s": 0.749
     },
     {
       "benchmark": "clusters_three",
@@ -2344,7 +2344,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.755
+      "runtime_s": 0.773
     },
     {
       "benchmark": "neg_clusters_unimodal",
@@ -2359,7 +2359,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.774
+      "runtime_s": 0.787
     },
     {
       "benchmark": "neg_clusters_unimodal",
@@ -2374,7 +2374,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.758
+      "runtime_s": 0.774
     },
     {
       "benchmark": "regime_mean_shift",
@@ -2406,7 +2406,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.022
+      "runtime_s": 0.021
     },
     {
       "benchmark": "regime_mean_shift",
@@ -2437,7 +2437,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.017
+      "runtime_s": 0.018
     },
     {
       "benchmark": "neg_regime_stationary",
@@ -2483,7 +2483,7 @@
         "n_flagged": 11
       },
       "status": "succeeded",
-      "runtime_s": 0.538
+      "runtime_s": 0.541
     },
     {
       "benchmark": "anomaly_injected",
@@ -2499,7 +2499,7 @@
         "n_flagged": 11
       },
       "status": "succeeded",
-      "runtime_s": 0.524
+      "runtime_s": 0.526
     },
     {
       "benchmark": "anomaly_injected",
@@ -2515,7 +2515,7 @@
         "n_flagged": 11
       },
       "status": "succeeded",
-      "runtime_s": 0.534
+      "runtime_s": 0.533
     },
     {
       "benchmark": "periodicity_50",
@@ -2563,7 +2563,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.007
+      "runtime_s": 0.006
     },
     {
       "benchmark": "periodicity_50",
@@ -2626,7 +2626,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.006
+      "runtime_s": 0.007
     },
     {
       "benchmark": "neg_periodicity_white",
@@ -2641,7 +2641,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.006
+      "runtime_s": 0.007
     },
     {
       "benchmark": "neg_periodicity_white",
@@ -2656,7 +2656,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.006
+      "runtime_s": 0.007
     },
     {
       "benchmark": "param_exp_decay",
@@ -2679,7 +2679,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.132
+      "runtime_s": 0.131
     },
     {
       "benchmark": "param_exp_decay",
@@ -2702,7 +2702,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.129
+      "runtime_s": 0.128
     },
     {
       "benchmark": "param_exp_decay",
@@ -2725,7 +2725,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.131
+      "runtime_s": 0.13
     },
     {
       "benchmark": "param_exp_decay",
@@ -2748,7 +2748,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.134
+      "runtime_s": 0.131
     },
     {
       "benchmark": "param_exp_decay",
@@ -2771,7 +2771,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.132
+      "runtime_s": 0.13
     },
     {
       "benchmark": "param_exp_decay",
@@ -2794,7 +2794,7 @@
         }
       },
       "status": "succeeded",
-      "runtime_s": 0.134
+      "runtime_s": 0.133
     },
     {
       "benchmark": "bayes_variable_selection",
@@ -2828,7 +2828,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.037
+      "runtime_s": 0.038
     },
     {
       "benchmark": "bayes_variable_selection",
@@ -2845,7 +2845,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.037
+      "runtime_s": 0.038
     },
     {
       "benchmark": "bayes_variable_selection",
@@ -2862,7 +2862,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.036
+      "runtime_s": 0.037
     },
     {
       "benchmark": "bayes_variable_selection",
@@ -2879,7 +2879,7 @@
         ]
       },
       "status": "succeeded",
-      "runtime_s": 0.037
+      "runtime_s": 0.038
     },
     {
       "benchmark": "bayes_variable_selection",
@@ -2910,7 +2910,7 @@
         "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.203
+      "runtime_s": 1.12
     },
     {
       "benchmark": "topology_three_components",
@@ -2924,7 +2924,7 @@
         "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.273
+      "runtime_s": 1.126
     },
     {
       "benchmark": "topology_three_components",
@@ -2938,7 +2938,7 @@
         "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.204
+      "runtime_s": 1.121
     },
     {
       "benchmark": "topology_three_components",
@@ -2946,13 +2946,13 @@
       "seed": 0,
       "noise": 0.05,
       "negative": false,
-      "outcome": "fail",
+      "outcome": "pass",
       "score": {
-        "passed": false,
-        "components": 2
+        "passed": true,
+        "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.141
+      "runtime_s": 1.131
     },
     {
       "benchmark": "topology_three_components",
@@ -2966,7 +2966,7 @@
         "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.269
+      "runtime_s": 1.134
     },
     {
       "benchmark": "topology_three_components",
@@ -2980,7 +2980,7 @@
         "components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.204
+      "runtime_s": 1.134
     },
     {
       "benchmark": "neg_topology_gaussian",
@@ -2995,7 +2995,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.193
+      "runtime_s": 1.003
     },
     {
       "benchmark": "neg_topology_gaussian",
@@ -3010,7 +3010,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.366
+      "runtime_s": 1.001
     },
     {
       "benchmark": "neg_topology_gaussian",
@@ -3025,7 +3025,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.192
+      "runtime_s": 1.003
     },
     {
       "benchmark": "spatial_autocorrelation",
@@ -3081,7 +3081,7 @@
         "morans_i": 0.8298555868709276
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "spatial_autocorrelation",
@@ -3095,7 +3095,7 @@
         "morans_i": 0.7921544396985177
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "spatial_autocorrelation",
@@ -3109,7 +3109,7 @@
         "morans_i": 0.8055224355581315
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "neg_spatial_random",
@@ -3124,7 +3124,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "neg_spatial_random",
@@ -3139,7 +3139,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "neg_spatial_random",
@@ -3154,7 +3154,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "dynamics_lorenz_chaos",
@@ -3169,7 +3169,7 @@
         "truth": 0.906
       },
       "status": "succeeded",
-      "runtime_s": 0.093
+      "runtime_s": 0.09
     },
     {
       "benchmark": "dynamics_lorenz_chaos",
@@ -3184,7 +3184,7 @@
         "truth": 0.906
       },
       "status": "succeeded",
-      "runtime_s": 0.092
+      "runtime_s": 0.089
     },
     {
       "benchmark": "dynamics_lorenz_chaos",
@@ -3199,7 +3199,7 @@
         "truth": 0.906
       },
       "status": "succeeded",
-      "runtime_s": 0.085
+      "runtime_s": 0.084
     },
     {
       "benchmark": "neg_dynamics_ar1",
@@ -3213,7 +3213,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.126
+      "runtime_s": 0.125
     },
     {
       "benchmark": "neg_dynamics_ar1",
@@ -3227,7 +3227,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.129
+      "runtime_s": 0.126
     },
     {
       "benchmark": "neg_dynamics_ar1",
@@ -3255,7 +3255,7 @@
         "dfa_alpha": 1.5671055142070742
       },
       "status": "succeeded",
-      "runtime_s": 0.074
+      "runtime_s": 0.07
     },
     {
       "benchmark": "dfa_brownian",
@@ -3269,7 +3269,7 @@
         "dfa_alpha": 1.5592138859581726
       },
       "status": "succeeded",
-      "runtime_s": 0.071
+      "runtime_s": 0.069
     },
     {
       "benchmark": "dfa_brownian",
@@ -3283,7 +3283,7 @@
         "dfa_alpha": 1.5326231497329856
       },
       "status": "succeeded",
-      "runtime_s": 0.07
+      "runtime_s": 0.069
     },
     {
       "benchmark": "neg_dfa_white",
@@ -3311,7 +3311,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 0.071
+      "runtime_s": 0.07
     },
     {
       "benchmark": "neg_dfa_white",
@@ -3339,7 +3339,7 @@
         "verdict": "change_point_only"
       },
       "status": "succeeded",
-      "runtime_s": 0.281
+      "runtime_s": 0.284
     },
     {
       "benchmark": "neg_phase_step",
@@ -3353,7 +3353,7 @@
         "verdict": "change_point_only"
       },
       "status": "succeeded",
-      "runtime_s": 0.042
+      "runtime_s": 0.043
     },
     {
       "benchmark": "neg_phase_step",
@@ -3367,7 +3367,7 @@
         "verdict": "change_point_only"
       },
       "status": "succeeded",
-      "runtime_s": 0.05
+      "runtime_s": 0.051
     },
     {
       "benchmark": "latent_three_factors",
@@ -3395,7 +3395,7 @@
         "n_components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "latent_three_factors",
@@ -3409,7 +3409,7 @@
         "n_components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "latent_three_factors",
@@ -3423,7 +3423,7 @@
         "n_components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "latent_three_factors",
@@ -3437,7 +3437,7 @@
         "n_components": 3
       },
       "status": "succeeded",
-      "runtime_s": 0.015
+      "runtime_s": 0.016
     },
     {
       "benchmark": "latent_three_factors",
@@ -3466,7 +3466,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 6.649
+      "runtime_s": 6.717
     },
     {
       "benchmark": "neg_model_search_noise",
@@ -3481,7 +3481,7 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 6.697
+      "runtime_s": 6.712
     },
     {
       "benchmark": "neg_model_search_noise",
@@ -3496,8 +3496,8 @@
         "status": "inconclusive"
       },
       "status": "inconclusive",
-      "runtime_s": 6.614
+      "runtime_s": 6.705
     }
   ],
-  "markdown": "# USDE benchmark report\n\n- created: 2026-12-16T18:12:05.721742+00:00\n- source: f12bc09a1f4c8dcd657e8baa6c0a3fdf6b51a28c+dirty\n- seeds: [0, 1, 2]; quick mode: False\n- cells: 210 (pass 209, fail 1, error 0, skipped 0)\n- recovery rate (positive benchmarks): 99%\n- negative-control pass rate: 100%\n\n| benchmark | module | noise | seed | outcome | detail |\n|---|---|---|---|---|---|\n| sr_quadratic | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=2.91e-10, expression=2.50000000005869*x**2 - 1.08637179352229e-9*x - 1.00000000000532 |\n| sr_quadratic | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=6.9e-11, expression=2.50000000002266*x**2 - 2.57179541707512e-10*x - 1.00000000004031 |\n| sr_quadratic | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=1.99e-10, expression=2.49999999997093*x**2 - 7.50940139207501e-10*x - 0.999999999894152 |\n| sr_quadratic | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00517, expression=2.49517599701566*x**2 + 0.00844582149283117*x - 1.01257977405658 |\n| sr_quadratic | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00559, expression=19228.2970072236 - 19229.3453700137*sin(0.0161482561320888*x + 1.5707632054 |\n| sr_quadratic | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00677, expression=2.51415890791638*x**2 + 0.00104547635276353*x - 1.06702942713487 |\n| sr_sine | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=3.38e-10, expression=-3.00000000040626*sin(1.50000000006566*x + 3.44159265362272) - 5.968716945 |\n| sr_sine | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00879, expression=3.00725393410097*sin(1.49737293365477*x + 0.294619548770918) |\n| sr_sine | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00671, expression=-2.9983583759859*sin(1.49979512712137*x + 3.44807599790875) |\n| sr_sine | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00918, expression=3.00285430393646*sin(1.50291731342848*x + 0.293699917047455) |\n| sr_kepler | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00264, expression=0.98683793269174*x**1.50379742573104 |\n| sr_kepler | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00523, expression=0.979088056629211*x**1.50581104338507 |\n| sr_kepler | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00623, expression=0.955988579661006*x**1.51383662800715 |\n| sr_exp_decay | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00508, expression=4.99550563194606*exp(-0.702926647963635*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00473, expression=5.0171487920584*exp(-0.704849585373589*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00444, expression=5.01114004683506*exp(-0.704353466402914*x) |\n| sr_multivariate | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=0.5*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00568, expression=0.489367564521879*x1*x2 + 1.99732775429018*x1 - 0.997454335400012*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.0036, expression=0.493350398827875*x1*x2 + 2.00141908922829*x1 - 1.00265980392916*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.0043, expression=0.504802163889557*x1*x2 + 1.99336141853913*x1 - 0.996199425337793*x2**2 |\n| neg_sr_noise | symbolic_regression | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| implicit_ideal_gas | equation_discovery | 0.0 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 2 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 2 | pass | ratio=-2 |\n| ode_logistic | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 2 | pass | status=succeeded |\n| pde_heat | differential_equation_discovery | 0.0 | 0 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 1 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 2 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| conservation_sir | conservation_law_discovery | 0.0 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 2 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 2 | pass | cosine=1 |\n| invariant_energy | invariant_discovery | 0.0 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 2 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 2 | pass | ratio=0.25 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 0 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 1 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 2 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 0 | pass | exponent=0.749 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 1 | pass | exponent=0.751 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 2 | pass | exponent=0.749 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 0 | pass | alpha=2.52 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 1 | pass | alpha=2.5 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 2 | pass | alpha=2.46 |\n| causal_collider_pc | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| neg_causal_independent | causal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=succeeded |\n| backdoor_ate | counterfactual_inference | 0.0 | 0 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 1 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 2 | pass | ate=1.97 |\n| dependency_nonlinear | dependency_discovery | 0.0 | 0 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 1 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 2 | pass |  |\n| stat_associations_fdr | statistical_discovery | 0.0 | 0 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 1 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 2 | pass | recall=1, false_positives=0 |\n| neg_stat_noise | statistical_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 2 | pass | false_discoveries=1, status=succeeded |\n| network_partial_corr | network_discovery | 0.0 | 0 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 1 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 2 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 0 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 1 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 2 | pass |  |\n| sysid_dmd | system_identification | 0.0 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 2 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 2 | pass | omega=-0.2, growth=-0.0101 |\n| clusters_three | pattern_discovery | 0.0 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 2 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 2 | pass | k=3 |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| regime_mean_shift | regime_discovery | 0.0 | 0 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 1 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 2 | pass |  |\n| neg_regime_stationary | regime_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| anomaly_injected | anomaly_discovery | 0.0 | 0 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 1 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 2 | pass | precision=0.909, recall=1, n_flagged=11 |\n| periodicity_50 | temporal_discovery | 0.0 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 2 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 2 | pass |  |\n| neg_periodicity_white | temporal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| param_exp_decay | parameter_discovery | 0.0 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 2 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 2 | pass |  |\n| topology_three_components | topological_discovery | 0.0 | 0 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 2 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 0 | fail | components=2 |\n| topology_three_components | topological_discovery | 0.05 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 2 | pass | components=3 |\n| neg_topology_gaussian | topological_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 0 | pass | morans_i=0.922 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 1 | pass | morans_i=0.915 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 2 | pass | morans_i=0.916 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 0 | pass | morans_i=0.83 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 1 | pass | morans_i=0.792 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 2 | pass | morans_i=0.806 |\n| neg_spatial_random | spatial_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 0 | pass | largest_lyapunov=1.43, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 1 | pass | largest_lyapunov=1.33, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 2 | pass | largest_lyapunov=1.3, truth=0.906 |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 2 | pass | status=inconclusive |\n| dfa_brownian | multiscale_discovery | 0.0 | 0 | pass | dfa_alpha=1.57 |\n| dfa_brownian | multiscale_discovery | 0.0 | 1 | pass | dfa_alpha=1.56 |\n| dfa_brownian | multiscale_discovery | 0.0 | 2 | pass | dfa_alpha=1.53 |\n| neg_dfa_white | multiscale_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 2 | pass | status=inconclusive |\n| neg_phase_step | phase_transition_discovery | 0.0 | 0 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 1 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 2 | pass | verdict=change_point_only |\n| latent_three_factors | latent_structure_discovery | 0.0 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 2 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 2 | pass | n_components=3 |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |"
+  "markdown": "# USDE benchmark report\n\n- created: 2026-12-16T19:13:36.401179+00:00\n- source: ac7aff72e3c6bab0939e8c30d816298a869d2133+dirty\n- seeds: [0, 1, 2]; quick mode: False\n- cells: 210 (pass 210, fail 0, error 0, skipped 0)\n- recovery rate (positive benchmarks): 100%\n- negative-control pass rate: 100%\n\n| benchmark | module | noise | seed | outcome | detail |\n|---|---|---|---|---|---|\n| sr_quadratic | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=2.91e-10, expression=2.50000000005869*x**2 - 1.08637179352229e-9*x - 1.00000000000532 |\n| sr_quadratic | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=6.9e-11, expression=2.50000000002266*x**2 - 2.57179541707512e-10*x - 1.00000000004031 |\n| sr_quadratic | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=1.99e-10, expression=2.49999999997093*x**2 - 7.50940139207501e-10*x - 0.999999999894152 |\n| sr_quadratic | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00517, expression=2.49517599701566*x**2 + 0.00844582149283117*x - 1.01257977405658 |\n| sr_quadratic | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00559, expression=19228.2970072236 - 19229.3453700137*sin(0.0161482561320888*x + 1.5707632054 |\n| sr_quadratic | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00677, expression=2.51415890791638*x**2 + 0.00104547635276353*x - 1.06702942713487 |\n| sr_sine | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=3.0*sin(1.5*x + 0.3) |\n| sr_sine | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=3.38e-10, expression=-3.00000000040626*sin(1.50000000006566*x + 3.44159265362272) - 5.968716945 |\n| sr_sine | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00879, expression=3.00725393410097*sin(1.49737293365477*x + 0.294619548770918) |\n| sr_sine | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00671, expression=-2.9983583759859*sin(1.49979512712137*x + 3.44807599790875) |\n| sr_sine | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00918, expression=3.00285430393646*sin(1.50291731342848*x + 0.293699917047455) |\n| sr_kepler | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=1.0*x**1.5 |\n| sr_kepler | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00264, expression=0.98683793269174*x**1.50379742573104 |\n| sr_kepler | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00523, expression=0.979088056629211*x**1.50581104338507 |\n| sr_kepler | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00623, expression=0.955988579661006*x**1.51383662800715 |\n| sr_exp_decay | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=0, expression=5.0*exp(-0.7*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00508, expression=4.99550563194606*exp(-0.702926647963635*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.00473, expression=5.0171487920584*exp(-0.704849585373589*x) |\n| sr_exp_decay | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.00444, expression=5.01114004683506*exp(-0.704353466402914*x) |\n| sr_multivariate | symbolic_regression | 0.0 | 0 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 1 | pass | normalised_rmse_vs_truth=0, expression=0.5*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.0 | 2 | pass | normalised_rmse_vs_truth=4.92e-16, expression=0.500000000000001*x1*x2 + 2.0*x1 - 1.0*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 0 | pass | normalised_rmse_vs_truth=0.00568, expression=0.489367564521879*x1*x2 + 1.99732775429018*x1 - 0.997454335400012*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 1 | pass | normalised_rmse_vs_truth=0.0036, expression=0.493350398827875*x1*x2 + 2.00141908922829*x1 - 1.00265980392916*x2**2 |\n| sr_multivariate | symbolic_regression | 0.05 | 2 | pass | normalised_rmse_vs_truth=0.0043, expression=0.504802163889557*x1*x2 + 1.99336141853913*x1 - 0.996199425337793*x2**2 |\n| neg_sr_noise | symbolic_regression | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_sr_noise | symbolic_regression | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| implicit_ideal_gas | equation_discovery | 0.0 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.0 | 2 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 0 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 1 | pass | ratio=-2 |\n| implicit_ideal_gas | equation_discovery | 0.05 | 2 | pass | ratio=-2 |\n| ode_logistic | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_logistic | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_oscillator | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 0 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 1 | pass | status=succeeded |\n| ode_lotka_volterra | differential_equation_discovery | 0.01 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.0 | 2 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 0 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 1 | pass | status=succeeded |\n| ode_lorenz | differential_equation_discovery | 0.005 | 2 | pass | status=succeeded |\n| pde_heat | differential_equation_discovery | 0.0 | 0 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 1 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| pde_heat | differential_equation_discovery | 0.0 | 2 | pass | D_hat=0.203, rel_error=0.0133, extra_terms=0 |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_ode_random_walk | differential_equation_discovery | 0.05 | 2 | pass | false_discoveries=0, status=inconclusive |\n| conservation_sir | conservation_law_discovery | 0.0 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.0 | 2 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 0 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 1 | pass | cosine=1 |\n| conservation_sir | conservation_law_discovery | 0.001 | 2 | pass | cosine=1 |\n| invariant_energy | invariant_discovery | 0.0 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.0 | 2 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 0 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 1 | pass | ratio=0.25 |\n| invariant_energy | invariant_discovery | 0.01 | 2 | pass | ratio=0.25 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 0 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 1 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.0 | 2 | pass | exponent=0.75 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 0 | pass | exponent=0.749 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 1 | pass | exponent=0.751 |\n| scaling_allometric | scaling_law_discovery | 0.05 | 2 | pass | exponent=0.749 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 0 | pass | alpha=2.52 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 1 | pass | alpha=2.5 |\n| scaling_powerlaw_tail | scaling_law_discovery | 0.0 | 2 | pass | alpha=2.46 |\n| causal_collider_pc | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_collider_pc | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 0 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 1 | pass | shd=0, precision=1, recall=1 |\n| causal_granger | causal_discovery | 0.0 | 2 | pass | shd=0, precision=1, recall=1 |\n| neg_causal_independent | causal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_causal_independent | causal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=succeeded |\n| backdoor_ate | counterfactual_inference | 0.0 | 0 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 1 | pass | ate=2.01 |\n| backdoor_ate | counterfactual_inference | 0.0 | 2 | pass | ate=1.97 |\n| dependency_nonlinear | dependency_discovery | 0.0 | 0 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 1 | pass |  |\n| dependency_nonlinear | dependency_discovery | 0.0 | 2 | pass |  |\n| stat_associations_fdr | statistical_discovery | 0.0 | 0 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 1 | pass | recall=1, false_positives=0 |\n| stat_associations_fdr | statistical_discovery | 0.0 | 2 | pass | recall=1, false_positives=0 |\n| neg_stat_noise | statistical_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_stat_noise | statistical_discovery | 0.0 | 2 | pass | false_discoveries=1, status=succeeded |\n| network_partial_corr | network_discovery | 0.0 | 0 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 1 | pass |  |\n| network_partial_corr | network_discovery | 0.0 | 2 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 0 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 1 | pass |  |\n| feedback_balancing | feedback_loop_discovery | 0.0 | 2 | pass |  |\n| sysid_dmd | system_identification | 0.0 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.0 | 2 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 0 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 1 | pass | omega=0.2, growth=-0.0101 |\n| sysid_dmd | system_identification | 0.05 | 2 | pass | omega=-0.2, growth=-0.0101 |\n| clusters_three | pattern_discovery | 0.0 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.0 | 2 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 0 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 1 | pass | k=3 |\n| clusters_three | pattern_discovery | 0.05 | 2 | pass | k=3 |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_clusters_unimodal | pattern_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| regime_mean_shift | regime_discovery | 0.0 | 0 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 1 | pass |  |\n| regime_mean_shift | regime_discovery | 0.0 | 2 | pass |  |\n| neg_regime_stationary | regime_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_regime_stationary | regime_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| anomaly_injected | anomaly_discovery | 0.0 | 0 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 1 | pass | precision=0.909, recall=1, n_flagged=11 |\n| anomaly_injected | anomaly_discovery | 0.0 | 2 | pass | precision=0.909, recall=1, n_flagged=11 |\n| periodicity_50 | temporal_discovery | 0.0 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.0 | 2 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 0 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 1 | pass |  |\n| periodicity_50 | temporal_discovery | 0.05 | 2 | pass |  |\n| neg_periodicity_white | temporal_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_periodicity_white | temporal_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| param_exp_decay | parameter_discovery | 0.0 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.0 | 2 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 0 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 1 | pass |  |\n| param_exp_decay | parameter_discovery | 0.05 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.0 | 2 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 0 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 1 | pass |  |\n| bayes_variable_selection | bayesian_inference | 0.05 | 2 | pass |  |\n| topology_three_components | topological_discovery | 0.0 | 0 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.0 | 2 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 0 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 1 | pass | components=3 |\n| topology_three_components | topological_discovery | 0.05 | 2 | pass | components=3 |\n| neg_topology_gaussian | topological_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_topology_gaussian | topological_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 0 | pass | morans_i=0.922 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 1 | pass | morans_i=0.915 |\n| spatial_autocorrelation | spatial_discovery | 0.0 | 2 | pass | morans_i=0.916 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 0 | pass | morans_i=0.83 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 1 | pass | morans_i=0.792 |\n| spatial_autocorrelation | spatial_discovery | 0.05 | 2 | pass | morans_i=0.806 |\n| neg_spatial_random | spatial_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_spatial_random | spatial_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 0 | pass | largest_lyapunov=1.43, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 1 | pass | largest_lyapunov=1.33, truth=0.906 |\n| dynamics_lorenz_chaos | dynamical_systems_discovery | 0.0 | 2 | pass | largest_lyapunov=1.3, truth=0.906 |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dynamics_ar1 | dynamical_systems_discovery | 0.0 | 2 | pass | status=inconclusive |\n| dfa_brownian | multiscale_discovery | 0.0 | 0 | pass | dfa_alpha=1.57 |\n| dfa_brownian | multiscale_discovery | 0.0 | 1 | pass | dfa_alpha=1.56 |\n| dfa_brownian | multiscale_discovery | 0.0 | 2 | pass | dfa_alpha=1.53 |\n| neg_dfa_white | multiscale_discovery | 0.0 | 0 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 1 | pass | status=inconclusive |\n| neg_dfa_white | multiscale_discovery | 0.0 | 2 | pass | status=inconclusive |\n| neg_phase_step | phase_transition_discovery | 0.0 | 0 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 1 | pass | verdict=change_point_only |\n| neg_phase_step | phase_transition_discovery | 0.0 | 2 | pass | verdict=change_point_only |\n| latent_three_factors | latent_structure_discovery | 0.0 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.0 | 2 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 0 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 1 | pass | n_components=3 |\n| latent_three_factors | latent_structure_discovery | 0.05 | 2 | pass | n_components=3 |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 0 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 1 | pass | false_discoveries=0, status=inconclusive |\n| neg_model_search_noise | automated_model_discovery | 0.0 | 2 | pass | false_discoveries=0, status=inconclusive |"
 }

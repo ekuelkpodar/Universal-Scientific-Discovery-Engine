@@ -75,3 +75,27 @@ under-counts when clusters are wide, and 1 false split in 30 unimodal clouds. Tw
 rejected: a divisive test with a density-normalised edge statistic (more power, but 10% false splits on uniform
 and ring-shaped clouds) and a single-Gaussian reference per rank (over-splitting). Grid script and results are
 recorded in docs/IMPLEMENTATION_STATUS.md.
+
+## D16. H0 component test: size-filtered bars and an elliptical reference
+D15's Gaussian-mixture reference is too conservative. Tail points of a fitted Gaussian create long H0 bars, so the
+reference thresholds were inflated: it under-counted, and `topology_three_components` failed a cell even though the
+clusters there are 10 standard deviations apart. Two changes fix this.
+
+1. Only bars that join two groups of at least `min_component_size` points (default max(5, 2% of n)) are tested,
+   both in the data and in every reference cloud.
+2. Each reference component keeps its mean and covariance plus bootstrapped Mahalanobis radii in random directions,
+   so it matches the data's tail weight. Radii are resampled with replacement: permuting the observed radii made
+   every draw share the same tail and gave 3 false splits in 40 seeds on the Gaussian control, against 1 in 40 with
+   the bootstrap.
+
+The number of reference clouds went from 19 to 99 (the 95th-percentile estimate from 19 draws is noisy).
+
+Results:
+- Grid (`scripts/validation_topology_grid.py`, 102 cases): 3 wrong, against 20 before. All 54 multi-cluster cases
+  are now correct. The 3 errors are false splits among 48 single-cluster cases (about 6%, near the nominal 5%).
+- Benchmarks over seeds 0–39: `topology_three_components` passes 80 of 80 cells; `neg_topology_gaussian` gives
+  1 false split in 40.
+
+Rejected along the way: the Gaussian reference with the size filter alone. It had perfect recovery, but 4 of 6
+exponential blobs were split, because a Gaussian cannot reproduce their tails.
+
