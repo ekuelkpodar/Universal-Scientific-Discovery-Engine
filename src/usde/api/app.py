@@ -117,8 +117,11 @@ class UNDESim(BaseModel):
     graph: dict[str, Any] | None = None
     params: dict[str, Any] = Field(default_factory=dict)
     seed: int = 0
+    initial: Any = None
     ensemble: int | None = Field(None, ge=1, le=1000)
-    options: dict[str, Any] = Field(default_factory=dict)
+    max_time: float | None = Field(None, gt=0)
+    max_steps: int | None = Field(None, ge=1, le=50_000_000)
+    variant: str | None = None
 
 
 class BenchmarkIn(BaseModel):
@@ -543,8 +546,9 @@ def create_app(platform: Platform | None = None) -> FastAPI:
     def unde_sim(body: UNDESim, _: Principal = Depends(researcher)):
         from usde.integrations.unde.adapter import get_adapter
 
-        return get_adapter().simulate(body.model, graph=body.graph, params=body.params, seed=body.seed, ensemble=body.ensemble,
-                                      **body.options)
+        return get_adapter().simulate(body.model, graph=body.graph, params=body.params, initial=body.initial, seed=body.seed,
+                                      max_time=body.max_time, max_steps=body.max_steps, variant=body.variant,
+                                      kind="ensemble" if body.ensemble else "single", n=body.ensemble or 20)
 
     # ------------------------------------------------------------------ knowledge resources
     @r.get("/domains")

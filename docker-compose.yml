@@ -1,0 +1,84 @@
+# Profiles:
+#   core              API (SQLite) + web app                    docker compose --profile core up
+#   scientific        API image with optional scientific backends (statsmodels, ripser, ...)
+#   knowledge-graph   PostgreSQL for persistence + Neo4j for graph exploration
+#   gpu               reserved for GPU foundation-model adapters (none implemented yet; see docs)
+#   observability     Prometheus + Grafana scaffolding
+# Secrets come from .env (see .env.example); nothing secret is baked into images.
+services:
+  api:
+    profiles: ["core"]
+    build: { context: ., args: { USDE_EXTRAS: "api,io" } }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      USDE_CORS_ORIGINS: ${USDE_CORS_ORIGINS:-http://localhost:3000}
+    ports: ["8000:8000"]
+    volumes: ["usde-data:/var/lib/usde"]
+
+  web:
+    profiles: ["core"]
+    build: { context: apps/web }
+    environment:
+      NEXT_PUBLIC_USDE_API_URL: ${NEXT_PUBLIC_USDE_API_URL:-http://localhost:8000}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+  api-scientific:
+    profiles: ["scientific"]
+    build: { context: ., args: { USDE_EXTRAS: "api,io,timeseries,topology,dynamics" } }
+    env_file: [{ path: .env, required: false }]
+    ports: ["8000:8000"]
+    volumes: ["usde-data:/var/lib/usde"]
+
+  postgres:
+    profiles: ["knowledge-graph"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: usde
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: usde
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    ports: ["5432:5432"]
+
+  api-postgres:
+    profiles: ["knowledge-graph"]
+    build: { context: ., args: { USDE_EXTRAS: "api,io,postgres,knowledge" } }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      USDE_DATABASE_URL: postgresql+psycopg://usde:${POSTGRES_PASSWORD}@postgres:5432/usde
+    depends_on: [postgres]
+    ports: ["8000:8000"]
+    volumes: ["usde-data:/var/lib/usde"]
+
+  neo4j:
+    profiles: ["knowledge-graph"]
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+    ports: ["7474:7474", "7687:7687"]
+
+  api-gpu:
+    profiles: ["gpu"]
+    build: { context: ., args: { USDE_EXTRAS: "api,io" } }
+    env_file: [{ path: .env, required: false }]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    ports: ["8000:8000"]
+    volumes: ["usde-data:/var/lib/usde"]
+
+  prometheus:
+    profiles: ["observability"]
+    image: prom/prometheus:v2.53.0
+    volumes: ["./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+
+  grafana:
+    profiles: ["observability"]
+    image: grafana/grafana:11.1.0
+    ports: ["3001:3000"]
+
+volumes:
+  usde-data:
+  pg-data:

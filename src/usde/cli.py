@@ -187,7 +187,8 @@ def cmd_benchmark_run(args) -> int:
         _print(rep, True)
     else:
         print(rep["markdown"])
-    return 0
+    summ = rep["summary"]
+    return 1 if (summ.get("failed") or summ.get("errors")) else 0
 
 
 def cmd_benchmark_list(args) -> int:
