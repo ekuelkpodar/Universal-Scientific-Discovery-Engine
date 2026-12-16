@@ -76,3 +76,16 @@ def test_restricted_dataset_export_requires_authorisation(platform, tmp_path):
     run = platform.run_module("statistical_discovery", {"dataset_id": ds.id, "feature_variables": ["a", "b"]})
     with pytest.raises(InputValidationError):
         export_package(platform, [run.run_id], tmp_path / "pkg", include_raw_data=True)
+
+
+def test_row_and_column_limits(settings):
+    import pandas as pd
+
+    from usde.platform import Platform
+
+    settings.max_rows, settings.max_columns = 10, 3
+    p = Platform(settings)
+    with pytest.raises(InputValidationError):
+        p.datasets.add_frame(pd.DataFrame({"a": range(11)}), name="rows")
+    with pytest.raises(InputValidationError):
+        p.datasets.add_frame(pd.DataFrame({c: [1.0] for c in "abcd"}), name="cols")

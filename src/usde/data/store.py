@@ -24,8 +24,10 @@ from .profiling import profile_frame
 
 
 class DatasetStore:
-    def __init__(self, db: Database, root: Path) -> None:
+    def __init__(self, db: Database, root: Path, *, max_rows: int | None = None, max_columns: int | None = None) -> None:
         self.db = db
+        self.max_rows = max_rows
+        self.max_columns = max_columns
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self._cache: dict[str, pd.DataFrame] = {}
@@ -67,6 +69,10 @@ class DatasetStore:
     ) -> DatasetDescriptor:
         if access not in ("private", "project", "public", "restricted"):
             raise InputValidationError("access must be private, project, public or restricted")
+        if self.max_rows is not None and len(df) > self.max_rows:
+            raise InputValidationError(f"dataset has {len(df)} rows; the limit is {self.max_rows} (USDE_MAX_ROWS)")
+        if self.max_columns is not None and df.shape[1] > self.max_columns:
+            raise InputValidationError(f"dataset has {df.shape[1]} columns; the limit is {self.max_columns} (USDE_MAX_COLUMNS)")
         df = df.copy()
         df.columns = [str(c) for c in df.columns]
         sha = frame_hash(df) or hashlib.sha256(b"").hexdigest()

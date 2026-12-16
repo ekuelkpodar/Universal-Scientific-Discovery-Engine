@@ -1,0 +1,67 @@
+# Decision record
+
+Short architecture decision records. Each states the decision, why, and when to revisit.
+
+## D1. Modular monolith, not services
+One Python package with internal boundaries; one process serves the API and runs jobs. A research platform at this
+stage benefits more from a single execution path and simple deployment than from independent scaling.
+*Revisit when* job throughput needs more than one machine: move `JobManager` behind a queue (Redis/RQ, Celery or
+Arq) — the `submit`/`get_run`/`cancel` interface is already the seam.
+
+## D2. One execution path for API, SDK and CLI
+All three call `Platform.submit` / `run_module`. This guarantees identical results for identical requests, and it
+means tests through any front door exercise the same code.
+
+## D3. Pure NumPy/SciPy/scikit-learn baselines first; heavy packages optional
+PySR (Julia), PyMC, causal-learn, ripser, PySINDy, statsmodels are optional extras. Each module has an in-house
+baseline that runs everywhere; algorithms needing a missing package report `unavailable` rather than failing at
+run time. Keeps the default install small (spec: "do not install every proposed package").
+
+## D4. Safe expression handling
+User or module-supplied expressions are parsed with a Python-AST whitelist into SymPy; `eval`, `exec` and
+`sympify` on raw text are never used. Expression callables are built with `lambdify` from the parsed tree only.
+
+## D5. No deserialisation of untrusted binaries
+Uploads are restricted to tabular and graph text/columnar formats. Pickle, NumPy, Torch, joblib and archives are
+refused by extension and by magic bytes. Models are never loaded from uploaded weights.
+
+## D6. Claims are documents with history; the relational store is the system of record
+Claims, hypotheses, workflows and reports are versioned JSON documents with a history table; graph edges live in a
+separate table. This keeps SQLite and PostgreSQL deployments identical. A Neo4j container is offered for
+exploration only. *Revisit when* graph queries (multi-hop traversals) dominate.
+
+## D7. UNDE in its own environment via a subprocess bridge
+UNDE's wheel ships its own top-level `usde` package, so in-process installation would shadow this project. The
+bridge speaks a versioned JSON protocol; the HTTP transport is metadata-only because UNDE streams runs over
+WebSocket. See `docs/INTEGRATION_CONTRACTS.md`.
+
+## D8. LLMs are optional and never the source of a claim
+The deterministic modules produce all claims and statistics. An LLM may only reword already-produced content,
+only when `USDE_ALLOW_EXTERNAL_LLM=1`, and never receives raw private data.
+
+## D9. Honest status over coverage
+A module or algorithm is `planned` until it runs and is tested; `experimental` when it runs but validation is thin.
+The status is computed at run time (missing packages → `unavailable`) and shown in the API, CLI and UI.
+
+## D10. Persistence-skill gate for ODE discovery
+SINDy fitted to random walks produced models with good derivative fits. A discovered ODE is now accepted only if
+forward integration beats a persistence (constant) forecast by a clear margin on held-out and whole-record
+horizons. Cost: a model must have predictive skill, not just a good derivative fit.
+
+## D11. Data-adaptive differentiation window
+A fixed Savitzky–Golay window (31 points) biased derivatives on fast dynamics, so dense models beat the true
+sparse ones (Lotka–Volterra). The window is now the largest one whose smoothing residual stays within the
+estimated noise level. Derivative error on clean Lotka–Volterra fell from 0.53 to 0.005.
+
+## D12. Exhaustive small-support search for implicit equations
+Greedy backward elimination dropped a needed term under noise (ideal gas at 1% noise). After elimination, every
+support of up to the size the greedy path found (bounded at 2 000 combinations per size) is checked; the sparsest
+one whose residual is within 25% of the greedy result is kept.
+
+## D13. Thread-capped BLAS inside modules
+Nested BLAS threading inside the worker pool made Gaussian-process active learning more than 10× slower. Each
+algorithm call runs under `threadpoolctl` with `USDE_BLAS_THREADS` (default 1).
+
+## D14. Bearer tokens with roles; auth off for local use
+`USDE_API_TOKENS="token:role:name"`, roles viewer < researcher < admin; `USDE_AUTH_REQUIRED=1` for shared
+deployments. *Revisit when* multi-tenant hosting needs OIDC; `security.auth.authenticate` is the seam.

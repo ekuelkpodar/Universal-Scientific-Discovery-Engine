@@ -4,7 +4,7 @@ VENV ?= .venv
 BIN := $(VENV)/bin
 EXTRAS ?= api,io,dev
 
-.PHONY: help setup dev serve web test test-fast test-scientific lint format typecheck benchmark benchmark-quick doctor docker-up docker-down clean
+.PHONY: docs help setup dev serve web test test-fast test-scientific lint format typecheck benchmark benchmark-quick doctor docker-up docker-down clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-18s %s\n", $$1, $$2}'
@@ -60,3 +60,6 @@ docker-down:
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache build dist *.egg-info
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+docs: ## regenerate module catalogue, capability matrix, simulation and benchmark catalogues
+	$(BIN)/python scripts/gen_docs.py

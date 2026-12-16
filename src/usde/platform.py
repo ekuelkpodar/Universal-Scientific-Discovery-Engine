@@ -35,7 +35,8 @@ class Platform:
         self.settings = settings or get_settings()
         self.settings.ensure_dirs()
         self.db = Database(self.settings.database_url)
-        self.datasets = DatasetStore(self.db, self.settings.data_dir / "datasets")
+        self.datasets = DatasetStore(self.db, self.settings.data_dir / "datasets", max_rows=self.settings.max_rows,
+                                     max_columns=self.settings.max_columns)
         self.registry: ModuleRegistry = get_registry()
         self.jobs = JobManager(self.db, max_workers=self.settings.worker_threads, max_queued=100)
         self.kg = KnowledgeGraph(self.db)
