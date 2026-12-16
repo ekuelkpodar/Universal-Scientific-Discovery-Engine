@@ -515,4 +515,4 @@ def test_association_tests_with_target_only_use_other_numeric_columns():
     df = pd.DataFrame({"a": X[:, 0], "b": X[:, 1], "c": X[:, 2], "y": X[:, 0] + 0.3 * rng.standard_normal(200)})
     r = run_on_frame("statistical_discovery", df, target_variables=["y"])
     assert r.status.value == "succeeded"
-    assert r.metrics.get("n_tests", 3) == 3
+    assert {t["y"] for t in r.metrics["tests"]} == {"a", "b", "c"}
