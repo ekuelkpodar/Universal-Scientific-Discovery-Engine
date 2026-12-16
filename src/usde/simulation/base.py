@@ -20,6 +20,7 @@ that has continuous state columns; it is drawn from the same seeded generator.
 from __future__ import annotations
 
 import math
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, ClassVar
@@ -309,7 +310,8 @@ class ODEModel(SimulationModel):
         def f(t, y):
             return self.rhs(t, y, ctx)
 
-        with np.errstate(all="ignore"):
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)  # LSODA convergence chatter; failure is checked below
             sol = solve_ivp(f, (0.0, t_end), y0, t_eval=t_eval, method=method, rtol=rtol, atol=atol)
         if not sol.success or sol.y.shape[1] != len(t_eval) or not np.all(np.isfinite(sol.y)):
             raise SimulationError(f"integration of {self.id!r} failed: {sol.message}")
