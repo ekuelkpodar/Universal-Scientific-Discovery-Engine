@@ -1,0 +1,16 @@
+id: ecology
+name: Ecology
+description: Populations, communities and ecosystems.
+common_modalities: [time_series, tabular, spatial, graph]
+common_entities: [species, population, individual, habitat, community]
+units_policy: recommended
+preferred_modules: [differential_equation_discovery, dynamical_systems_discovery, feedback_loop_discovery, regime_discovery, parameter_discovery]
+principles: [positivity_of_populations, mass_balance, causality, finite_carrying_capacity]
+validation:
+  holdout: temporal
+  require_dimensional_consistency: false
+plausibility_constraints:
+  - "population sizes and densities are non-negative"
+  - "per-capita growth rates are bounded"
+simulators: [exponential_growth, logistic, lotka_volterra, fisher_kpp]
+pom_patterns: [population_cycles, spatial_clustering, size_distribution]

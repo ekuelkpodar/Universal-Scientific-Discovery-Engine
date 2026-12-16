@@ -1,0 +1,15 @@
+id: economics
+name: Economics
+description: Markets, agents, macro-economic time series.
+common_modalities: [time_series, tabular, graph]
+common_entities: [agent, firm, market, price, policy]
+units_policy: recommended
+preferred_modules: [causal_discovery, regime_discovery, temporal_discovery, statistical_discovery, counterfactual_inference]
+principles: [causality, accounting_identities]
+validation:
+  holdout: temporal
+  require_dimensional_consistency: false
+plausibility_constraints:
+  - "prices and quantities are non-negative"
+human_approval_required_for: [policy_recommendations]
+simulators: [regime_switching_ar, hawkes_process]

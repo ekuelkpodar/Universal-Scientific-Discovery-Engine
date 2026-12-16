@@ -1,0 +1,16 @@
+id: epidemiology
+name: Epidemiology
+description: Transmission dynamics of infectious disease in populations and contact networks.
+common_modalities: [time_series, graph, temporal_graph, tabular]
+common_entities: [host, pathogen, contact, compartment, region]
+units_policy: recommended
+preferred_modules: [propagation_discovery, differential_equation_discovery, parameter_discovery, simulation_based_inference, intervention_discovery]
+principles: [positivity_of_populations, population_conservation_closed, causality]
+validation:
+  holdout: temporal
+  require_dimensional_consistency: false
+plausibility_constraints:
+  - "compartment counts are non-negative and sum to the population in closed models"
+  - "R0 estimates must report their method and assumptions"
+human_approval_required_for: [interventions, public_health_recommendations]
+simulators: [si, sir, seir, stochastic_sir, network_sir, network_sis]
