@@ -105,10 +105,14 @@ def export_package(platform: Platform, run_ids: list[str], out_dir: str | Path, 
     """Write a research package directory and a .zip next to it. Raw data only with explicit authorisation."""
     runs = _runs(platform, run_ids)
     out = Path(out_dir)
-    (out / "figures").mkdir(parents=True, exist_ok=True)
     dsets = {r["dataset_id"] for r in runs}
     meta = {d: json.loads(platform.datasets.descriptor(d).model_dump_json()) for d in dsets}
     restricted = [d for d, m in meta.items() if m.get("access") == "restricted"]
+    if include_raw_data:  # check before anything is written
+        if restricted:
+            raise InputValidationError(f"datasets {restricted} are restricted; raw data cannot be exported")
+        if not authorised_by:
+            raise InputValidationError("exporting raw data requires authorised_by")
     claims = [c for r in runs for c in (r.get("result") or {}).get("claims", [])]
     eqs = [c for c in claims if c["claim_type"] in ("equation", "differential_equation", "invariant", "conservation")]
     hyps = [c for c in claims if c["claim_type"] == "hypothesis"]
@@ -116,6 +120,7 @@ def export_package(platform: Platform, run_ids: list[str], out_dir: str | Path, 
                 "runs": [{"run_id": r["id"], "module_id": r["module_id"], "algorithm": r["algorithm"], "status": r["status"],
                           "request": r["request"], "provenance": (r.get("result") or {}).get("provenance")} for r in runs],
                 "datasets": {d: {"sha256": m.get("content_sha256"), "version": m.get("version"), "rows": m.get("n_rows")} for d, m in meta.items()}}
+    (out / "figures").mkdir(parents=True, exist_ok=True)
     files = {
         "experiment_manifest.json": json.dumps(manifest, indent=2, default=str),
         "dataset_metadata.json": json.dumps(meta, indent=2, default=str),
@@ -147,10 +152,6 @@ def export_package(platform: Platform, run_ids: list[str], out_dir: str | Path, 
         for v_i, v in enumerate((r.get("result") or {}).get("visualizations", [])[:10]):
             (out / "figures" / f"{r['id']}_{v_i}.json").write_text(json.dumps(v))
     if include_raw_data:
-        if restricted:
-            raise InputValidationError(f"datasets {restricted} are restricted; raw data cannot be exported")
-        if not authorised_by:
-            raise InputValidationError("exporting raw data requires authorised_by")
         (out / "data").mkdir(exist_ok=True)
         for d in dsets:
             platform.datasets.load(d).to_csv(out / "data" / f"{d}.csv", index=False)
