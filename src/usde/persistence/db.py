@@ -15,7 +15,9 @@ from sqlalchemy import JSON, DateTime, Integer, String, Text, TypeDecorator, cre
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
-from usde.core.contracts import utcnow
+from usde.core.contracts import InputValidationError, utcnow
+
+EDGE_ENDPOINT_MAX = 255
 
 
 class UTCDateTime(TypeDecorator):
@@ -107,8 +109,10 @@ class EdgeRow(Base):
 
     __tablename__ = "kg_edges"
     pk: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    source: Mapped[str] = mapped_column(String(64), index=True)
-    target: Mapped[str] = mapped_column(String(64), index=True)
+    # Endpoints can be variable (column) names, not only generated ids, so they get room. SQLite ignores declared
+    # lengths; PostgreSQL enforces them, so add_edge validates against these before inserting.
+    source: Mapped[str] = mapped_column(String(EDGE_ENDPOINT_MAX), index=True)
+    target: Mapped[str] = mapped_column(String(EDGE_ENDPOINT_MAX), index=True)
     relation: Mapped[str] = mapped_column(String(48), index=True)
     project_id: Mapped[str] = mapped_column(String(64), index=True, default="default")
     properties: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
@@ -179,6 +183,10 @@ class Database:
             return [{"version": r.version, "changed_at": r.changed_at.isoformat(), "note": r.note, "body": r.body} for r in s.scalars(q)]
 
     def add_edge(self, source: str, target: str, relation: str, *, project_id: str = "default", properties: dict[str, Any] | None = None) -> None:
+        for label, value in (("source", source), ("target", target)):
+            if not value or len(value) > EDGE_ENDPOINT_MAX:
+                raise InputValidationError(f"knowledge-graph edge {label} must be 1-{EDGE_ENDPOINT_MAX} characters "
+                                           f"(got {len(value or '')})")
         with self.session() as s, s.begin():
             s.add(EdgeRow(source=source, target=target, relation=relation, project_id=project_id,
                           properties=json.loads(json.dumps(properties or {}, default=str))))

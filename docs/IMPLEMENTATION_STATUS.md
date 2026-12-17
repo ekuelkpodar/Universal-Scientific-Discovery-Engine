@@ -10,12 +10,16 @@ numbers after further changes.
 | Check | Command | Result |
 |---|---|---|
 | Lint | `.venv/bin/ruff check src tests scripts` | clean |
-| Test suite | `.venv/bin/python -m pytest -q` | **291 passed, 4 skipped** in 118 s (the 4 skips are the UNDE tests, which need `USDE_UNDE_PYTHON`) |
+| Test suite | `.venv/bin/python -m pytest -q` | **294 passed, 4 skipped** in 117 s (the 4 skips are the UNDE tests, which need `USDE_UNDE_PYTHON`) |
 | UNDE integration (real UNDE 0.1.0 in its own venv) | `USDE_UNDE_PYTHON=<unde-venv>/bin/python pytest tests/integration/test_unde.py` | 4 passed (model catalog, single + ensemble SIR, β sweep across the epidemic threshold, API route) |
 | Benchmark matrix | `usde benchmark run --full --seeds 0,1,2 --out benchmarks/reports/latest.json` | **210 / 210 cells pass**: 47 benchmarks, recovery rate 1.000, negative-control pass rate 1.000, 63 s |
 | Health check | `usde doctor` | healthy; registry reports 34 operational, 4 experimental, 2 partial modules |
 | Web app | `cd apps/web && npx tsc --noEmit && npm run lint && npm test && npm run build` | all pass (5 unit tests); production build succeeds |
 | Web app against the live API | Playwright script (kept outside the repository) driving `next start` + `usde serve` | demo load, discovery runs with claims rendered, SSE progress, knowledge graph, workflow with human approval + resume, simulation, benchmarks, report + export zip, claim status change; no console errors |
+| Docker: API image | `docker build -t usde-api .`, then `docker run` | builds in 51 s (1.09 GB); healthcheck `healthy`; runs as uid 10001; `usde doctor` healthy; a discovery run through the API recovers the logistic law |
+| Docker: web image | `docker build -t usde-web apps/web`, then `docker run` | builds in 28 s (331 MB); healthcheck `healthy`; runs as non-root; on the compose ports, a headless browser loads live API data with no console errors |
+| Docker: other API images | builds with `USDE_EXTRAS` for the `scientific` and `knowledge-graph` profiles | both build; the scientific image has `pysindy` and `ripser`; the knowledge-graph image runs against PostgreSQL 16 (tables created, runs, claims and knowledge-graph edges stored) |
+| Compose | `docker compose --profile <p> config -q` for all five profiles | all valid |
 | Docs generation | `python scripts/gen_docs.py` | regenerates MODULE_CATALOG, CAPABILITY_MATRIX, SIMULATION_MODELS, BENCHMARKS |
 
 An earlier run of this matrix failed one cell: `topology_three_components` at noise 0.05, seed 0, which reported 2
@@ -56,6 +60,25 @@ rendering is `docs/BENCHMARKS.md`.
   - Makefile, Dockerfile, docker-compose profiles, and CI for Python 3.11–3.13 plus the web app;
   - SECURITY.md, CONTRIBUTING.md and CLAUDE.md.
 
+## Found and fixed while verifying the Docker images
+
+- **Knowledge-graph recording failed on PostgreSQL.** Assumption node ids were `"assumption:" + text[:80]` (up to 91
+  characters) in 64-character columns.
+  - SQLite ignores declared lengths, so tests passed. PostgreSQL rejected the insert, which aborted recording of a
+    claim's edges, while the run still reported success.
+  - Fix: assumption ids are now a 16-hex hash of the normalised text, with the text kept on the edge and used as the
+    node label. Edge endpoints are 255 characters (they can be dataset column names), and over-long endpoints raise
+    an input error.
+  - `tests/integration/test_persistence_lengths.py` checks every stored value against its declared column length, so
+    the bug is caught on SQLite. It reports `kg_edges.target 89 > 64` on the old code.
+- **`docker compose --profile core up` failed on a fresh checkout.** The knowledge-graph services used `:?`-required
+  password variables, and compose checks every service whatever the profile. The passwords now default to empty; both
+  database images refuse to start with an empty password, which was checked, so that profile still fails closed.
+- **The web app's API URL was set at runtime in compose,** but Next.js inlines it at build time. It is now a build
+  argument.
+- **There was no root `.dockerignore`,** so the build context included `.venv`, `node_modules` and any local `.env`.
+  One was added, and `apps/web/.dockerignore` now also excludes `.env`.
+
 ## Fixed in the last iteration
 
 The web-app work surfaced several backend defects, which were fixed and are covered by tests in
@@ -95,8 +118,18 @@ updated to match.
   `unavailable` unless its optional extra is installed, and it has not been run here.
 - **The default environment lacks the optional packages:** PySR, PySINDy, PyMC, causal-learn, ripser and anthropic.
   Algorithms that need them report `unavailable`, and the built-in baselines are used instead.
-- **Docker:** the image build and the compose profiles were not run, because no Docker daemon was available. A
-  non-editable wheel install in a fresh venv was verified instead: `usde doctor` was healthy and 40 modules loaded.
+- **Docker verification caveats:**
+  - This sandbox intercepts TLS, so `pip` and `npm` inside builds need its CA. The builds substituted local base
+    images that trust that CA, via `docker build --build-context python:3.12-slim=docker-image://…` (and the same for
+    `node:22-alpine`). The repository's Dockerfiles were used unmodified, but the images built here carry that extra
+    CA and are not the ones to ship.
+  - `node:22-alpine` and the database images came from `mirror.gcr.io`, because Docker Hub rate-limited anonymous
+    pulls.
+  - `docker compose up` itself was not run: compose would build without the CA substitution. The services were
+    started individually with the same images, ports and environment instead.
+  - The `gpu` and `observability` profiles were checked only with `docker compose config`.
+- **Existing PostgreSQL databases are not migrated.** Schema changes (for example the knowledge-graph edge endpoints
+  widened to 255 characters) apply to new databases only; there is no migration tool yet.
 - **Jobs and storage:** the queue is in-process (thread pool), and workflows resume through a background thread.
   There is no external broker yet, and in-flight jobs are lost on restart.
 - **Not yet built:** a Prometheus `/metrics` endpoint (the compose `observability` profile is scaffolding only), and
@@ -120,7 +153,8 @@ updated to match.
 3. Lyapunov estimator: add a Rosenstein fit-window selector with a held-out check against known systems.
 4. Add the `/metrics` endpoint and a persistent job queue (e.g. a database-backed queue) for multi-process
    deployments.
-5. Verify the Docker image and the compose profiles on a machine with Docker.
+5. Run `docker compose --profile core up --build` on a machine without TLS interception, and add an image build
+   to CI. Add schema migrations (e.g. Alembic) before the first PostgreSQL deployment holds data that must be kept.
 6. Add a server-side claim filter, a total count, and descriptor-level `assumptions`. These are contract changes, so
    bump the API version note and the web types together.
 

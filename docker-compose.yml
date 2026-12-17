@@ -4,7 +4,9 @@
 #   knowledge-graph   PostgreSQL for persistence + Neo4j for graph exploration
 #   gpu               reserved for GPU foundation-model adapters (none implemented yet; see docs)
 #   observability     Prometheus + Grafana scaffolding
-# Secrets come from .env (see .env.example); nothing secret is baked into images.
+# Secrets come from .env (see .env.example); nothing secret is baked into images. The knowledge-graph profile needs
+# POSTGRES_PASSWORD and NEO4J_PASSWORD: there are no defaults, and both databases refuse to start without them.
+# (They are not `:?`-required here because compose checks every service, which would also block the core profile.)
 services:
   api:
     profiles: ["core"]
@@ -17,9 +19,11 @@ services:
 
   web:
     profiles: ["core"]
-    build: { context: apps/web }
-    environment:
-      NEXT_PUBLIC_USDE_API_URL: ${NEXT_PUBLIC_USDE_API_URL:-http://localhost:8000}
+    # NEXT_PUBLIC_* values are inlined by `next build`, so the API URL is a build argument, not a runtime
+    # variable. It is used by the browser and must be reachable from it.
+    build:
+      context: apps/web
+      args: { NEXT_PUBLIC_USDE_API_URL: "${NEXT_PUBLIC_USDE_API_URL:-http://localhost:8000}" }
     ports: ["3000:3000"]
     depends_on: [api]
 
@@ -35,7 +39,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: usde
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}  # required: the image refuses to start with an empty password
       POSTGRES_DB: usde
     volumes: ["pg-data:/var/lib/postgresql/data"]
     ports: ["5432:5432"]
@@ -45,7 +49,7 @@ services:
     build: { context: ., args: { USDE_EXTRAS: "api,io,postgres,knowledge" } }
     env_file: [{ path: .env, required: false }]
     environment:
-      USDE_DATABASE_URL: postgresql+psycopg://usde:${POSTGRES_PASSWORD}@postgres:5432/usde
+      USDE_DATABASE_URL: postgresql+psycopg://usde:${POSTGRES_PASSWORD:-}@postgres:5432/usde
     depends_on: [postgres]
     ports: ["8000:8000"]
     volumes: ["usde-data:/var/lib/usde"]
@@ -54,7 +58,7 @@ services:
     profiles: ["knowledge-graph"]
     image: neo4j:5
     environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-}  # required: the image rejects an empty password
     ports: ["7474:7474", "7687:7687"]
 
   api-gpu:
