@@ -1,12 +1,56 @@
 # Universal Scientific Discovery Engine (USDE)
 
-A computational platform for automated scientific discovery: it finds patterns, equations, differential
-equations, invariants, conservation and scaling laws, causal structure, regimes and anomalies in data, generates
-and challenges hypotheses, designs experiments, runs simulations and pattern-oriented model comparisons, and
-records every claim with its evidence, assumptions, uncertainty and epistemic status.
+**Give it a dataset; it finds the equations, causes and patterns in it, and tells you plainly how much to trust each finding.**
 
-It is built to say **"nothing found"** when nothing is there: every module runs null-model checks, and the
+![USDE home page: one-click examples, a three-step guide and the evidence ladder](docs/images/home.png)
+
+USDE is a platform for automated scientific discovery. It looks for patterns, equations, differential
+equations, invariants, conservation and scaling laws, causal structure, regimes and anomalies in data. It
+also generates and challenges hypotheses, designs experiments, and runs simulations and pattern-oriented model
+comparisons. Every claim is recorded with its evidence, assumptions, uncertainty and epistemic status.
+
+It is built to say **"nothing found"** when nothing is there. Every module runs null-model checks, and the
 benchmark suite includes negative controls that must stay negative.
+
+## How it works
+
+1. **Bring data.** Load a bundled demo, or upload a CSV, Parquet or JSON table.
+2. **Ask a question.** Pick a method: equation discovery, symbolic regression, causal search, anomaly detection
+   and 36 more.
+3. **Read the verdict.** Each finding comes with a strength label (*proposed* → *observed* → *statistically
+   supported* → *model supported* → *independently validated*), the checks it passed or failed, its assumptions
+   and its limitations.
+
+## A tour of the web app
+
+The screenshots below come from a fresh install. The examples were run by clicking **Run this example** on the
+home page, and every value shown was computed by that run.
+
+**A result, explained in plain language.** The verdict panel gives the main finding, how strong it is, how many
+checks it passed and failed, and what it does *not* mean. Every candidate follows below with its full evidence.
+
+![Result page for the pendulum example: verdict panel, strength label, checks passed and against, candidate claims](docs/images/run-result.png)
+
+**Discovery Lab.** Choose a dataset and a method. The page shows what the method expects before you run it.
+
+![Discovery Lab with the pendulum dataset and the symbolic regression module selected](docs/images/discovery-lab.png)
+
+**Methods.** The 40 discovery modules are grouped by scientific domain. Each one shows its status as the backend reports it; planned or
+unavailable modules are labelled as such and cannot be run.
+
+![Methods catalogue with module status legend and module cards](docs/images/methods.png)
+
+**Knowledge graph.** Every dataset, run, claim, piece of evidence and assumption is linked, and the graph can be
+exported as W3C PROV JSON-LD.
+
+![Knowledge graph of datasets, runs, claims, evidence and assumptions](docs/images/knowledge-graph.png)
+
+<details>
+<summary>Full home page after running the four examples</summary>
+
+![Full home page with workspace counts, recent runs, module status and system information](docs/images/home-workspace.png)
+
+</details>
 
 ## Status at a glance
 
@@ -31,6 +75,8 @@ make setup                     # .venv with the core platform + API + I/O + dev 
 make serve                     # API on http://localhost:8000 (docs at /docs)
 make web                       # web app on http://localhost:3000
 ```
+
+Then open http://localhost:3000 and click **Run this example** on any card on the home page.
 
 Python SDK:
 
@@ -65,6 +111,7 @@ Docker: `cp .env.example .env && docker compose --profile core up --build` (prof
 | `docs/IMPLEMENTATION_STATUS.md` | what works, with execution evidence; continuation state |
 | `docs/IMPLEMENTATION_ROADMAP.md` | what is next |
 | `docs/DECISIONS.md` | architecture decisions |
+| `docs/images/` | web app screenshots used in this README |
 | `docs/MODULE_DEVELOPMENT.md` | writing a module or plugin |
 | `SECURITY.md`, `CONTRIBUTING.md`, `CLAUDE.md` | security model, contribution rules, agent guide |
 

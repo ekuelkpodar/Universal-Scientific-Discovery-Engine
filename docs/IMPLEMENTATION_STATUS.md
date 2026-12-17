@@ -60,6 +60,22 @@ rendering is `docs/BENCHMARKS.md`.
   - Makefile, Dockerfile, docker-compose profiles, and CI for Python 3.11–3.13 plus the web app;
   - SECURITY.md, CONTRIBUTING.md and CLAUDE.md.
 
+## Web app usability pass
+
+- Home page rebuilt around first use: plain-language hero, a three-step guide, four one-click guided examples
+  (`apps/web/src/lib/examples.ts`) and the evidence ladder. Example cards state only the question and the method;
+  each click loads a bundled demo and runs the module through the normal API (`POST /modules/{id}/run?wait=true`).
+- Run pages open with a verdict panel (`Verdict.tsx`): main claim, strength label with its meaning, counts of
+  supporting and contradicting evidence, and a "what this does not mean" note. Failed and claim-less runs get
+  their own panels. Metrics, run record and raw JSON are collapsed below.
+- Sidebar grouped into Start / Discover / Results / Advanced / System with icons; "Modules" is labelled "Methods".
+- Checked with `npx tsc --noEmit`, `npm run lint`, `npm test` and `npm run build`. Screenshots in `docs/images/`
+  were taken with Playwright against `usde serve` and `next start`, using a fresh data directory; all four
+  examples ran and succeeded.
+- Known issue seen while choosing examples: `dynamical_systems_discovery` on the `lorenz` demo calls x(t)
+  "periodic", although the Lorenz system is chaotic. This is likely a short-window effect; it has not been fixed
+  and is not used as an example.
+
 ## Found and fixed while verifying the Docker images
 
 - **Knowledge-graph recording failed on PostgreSQL.** Assumption node ids were `"assumption:" + text[:80]` (up to 91

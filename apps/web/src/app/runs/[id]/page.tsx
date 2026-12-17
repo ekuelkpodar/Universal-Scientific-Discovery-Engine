@@ -33,30 +33,7 @@ export default function RunDetailPage() {
   if (run.loading && !r) return <Loading />;
   if (run.error || !r) return <ErrorBox error={run.error ?? "not found"} />;
 
-  return (
-    <>
-      <PageHeader
-        title={`Run ${r.id}`}
-        description={r.message || undefined}
-        actions={
-          active ? (
-            <button
-              type="button"
-              className={btn.danger}
-              onClick={async () => {
-                try {
-                  await api.cancelRun(r.id);
-                } catch (e) {
-                  setCancelError(e);
-                }
-              }}
-            >
-              Cancel run
-            </button>
-          ) : null
-        }
-      />
-      <ErrorBox error={cancelError} />
+  const meta = (
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <Card title="Run" id="run-meta">
           <KeyValue
@@ -81,10 +58,48 @@ export default function RunDetailPage() {
           <JsonView value={r.request} maxHeight="18rem" />
         </Card>
       </div>
+  );
+
+  return (
+    <>
+      <PageHeader
+        title={r.result ? `Result: ${r.module_id.replace(/_/g, " ")}` : `Run ${r.id}`}
+        description={
+          <span>
+            <span className="font-mono text-xs">{r.id}</span> · dataset{" "}
+            <Link href={`/datasets/${r.dataset_id}`} className="font-mono text-xs text-teal-800 underline">
+              {r.dataset_id}
+            </Link>{" "}
+            · {fmtDate(r.created_at)}
+          </span>
+        }
+        actions={
+          active ? (
+            <button
+              type="button"
+              className={btn.danger}
+              onClick={async () => {
+                try {
+                  await api.cancelRun(r.id);
+                } catch (e) {
+                  setCancelError(e);
+                }
+              }}
+            >
+              Cancel run
+            </button>
+          ) : null
+        }
+      />
+      <ErrorBox error={cancelError} />
+      {r.result ? null : meta}
       {r.result ? (
         <div className="space-y-4">
-          <EpistemicLegend compact />
           <RunResult result={r.result} />
+          <EpistemicLegend compact />
+          <Collapsible summary="Run record and request">
+            <div className="pt-2">{meta}</div>
+          </Collapsible>
           <Collapsible summary="Raw result JSON">
             <JsonView value={r.result} maxHeight="32rem" />
           </Collapsible>

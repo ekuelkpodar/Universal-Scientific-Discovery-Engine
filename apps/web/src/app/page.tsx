@@ -3,10 +3,21 @@
 import Link from "next/link";
 import { api, countItems } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
-import { MODULE_STATUS, MODULE_STATUS_ORDER } from "@/lib/status";
-import { Card, EmptyState, ErrorBox, Loading, ModuleStatusBadge, PageHeader, KeyValue } from "@/components/ui";
+import { MODULE_STATUS, MODULE_STATUS_ORDER, epistemicStyle } from "@/lib/status";
+import { Card, EmptyState, ErrorBox, Loading, ModuleStatusBadge, KeyValue } from "@/components/ui";
 import { DemoLoader } from "@/components/DemoLoader";
 import { RunsTable } from "@/components/RunsTable";
+import { ExampleCard } from "@/components/ExampleRunner";
+import { Icon } from "@/components/icons";
+import { GUIDED_EXAMPLES } from "@/lib/examples";
+
+const STEPS = [
+  { n: 1, title: "Bring data", text: "Load a bundled demo or upload a CSV, Parquet or JSON table.", icon: "database" },
+  { n: 2, title: "Ask a question", text: "Pick a method: equation discovery, causal search, anomaly detection and more.", icon: "flask" },
+  { n: 3, title: "Read the verdict", text: "Every finding comes with its evidence, a strength label and its limitations.", icon: "badge" },
+] as const;
+
+const LADDER = ["proposed", "observed", "statistically_supported", "model_supported", "independently_validated"] as const;
 
 function Count({ label, href, value }: { label: string; href: string; value: { n: number; capped: boolean } | undefined }) {
   return (
@@ -19,7 +30,7 @@ function Count({ label, href, value }: { label: string; href: string; value: { n
   );
 }
 
-export default function DashboardPage() {
+export default function HomePage() {
   const status = useApi(() => api.systemStatus(), []);
   const counts = useApi(
     async () => {
@@ -35,28 +46,98 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description="Live state of this USDE installation. Every number on this page is read from the API; nothing is estimated or pre-filled."
-      />
+      <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-teal-900 px-6 py-8 text-white shadow-lg sm:px-10 sm:py-10">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl" />
+        <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">Universal Scientific Discovery Engine</p>
+        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Find the equations, causes and patterns hiding in your data.</h1>
+        <p className="mt-3 max-w-2xl text-base text-slate-300">
+          USDE runs established discovery methods on a dataset and tells you, in plain language, what it found and how much to trust it. Weak results are
+          reported as weak; nothing is dressed up as a law.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#examples" className="inline-flex items-center gap-2 rounded-md bg-teal-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow hover:bg-teal-400">
+            <Icon.play className="h-4 w-4" /> Try an example
+          </a>
+          <Link href="/discovery" className="inline-flex items-center gap-2 rounded-md border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
+            Use your own data <Icon.arrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
       {status.error ? <ErrorBox error={status.error} title="Cannot load system status" /> : null}
 
+      <section aria-labelledby="how-h" className="mb-8">
+        <h2 id="how-h" className="sr-only">How it works</h2>
+        <ol className="grid gap-3 md:grid-cols-3">
+          {STEPS.map((st) => {
+            const I = Icon[st.icon];
+            return (
+              <li key={st.n} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-800">
+                  <I className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    <span className="text-teal-700">{st.n}.</span> {st.title}
+                  </p>
+                  <p className="mt-0.5 text-sm text-slate-600">{st.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section id="examples" aria-labelledby="examples-h" className="mb-8 scroll-mt-6">
+        <h2 id="examples-h" className="text-lg font-semibold text-slate-900">Try it in one click</h2>
+        <p className="mb-3 text-sm text-slate-600">Each example loads a bundled dataset, runs a real discovery and opens the result. Nothing is pre-computed.</p>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {GUIDED_EXAMPLES.map((ex) => (
+            <ExampleCard key={ex.id} example={ex} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="ladder-h" className="mb-8 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 id="ladder-h" className="text-lg font-semibold text-slate-900">How much should you trust a finding?</h2>
+        <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          Every claim carries a strength label. It only moves up when a check that could have failed did not fail. Contradicted, falsified and
+          unresolved labels are shown just as prominently.
+        </p>
+        <ol className="mt-4 grid gap-2 sm:grid-cols-5">
+          {LADDER.map((k, i) => {
+            const st = epistemicStyle(k);
+            return (
+              <li key={k} className="rounded-lg border border-slate-200 p-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: st.color }} aria-hidden="true" />
+                  <span className="text-xs font-medium text-slate-500">Level {i + 1}</span>
+                </div>
+                <p className="mt-1 text-sm font-semibold text-slate-900">{st.label}</p>
+                <p className="mt-1 text-xs text-slate-600">{st.explanation}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <h2 className="mb-3 text-lg font-semibold text-slate-900">Your workspace</h2>
       {noRuns ? (
-        <Card title="Getting started" className="mb-6 border-teal-300" id="getting-started">
-          <p className="mb-3 text-sm text-slate-700">
-            {noData ? "No datasets exist yet, so there are no runs, claims or hypotheses either. " : "No discovery run has been made yet. "}
-            Load a demo dataset below (or{" "}
-            <Link href="/datasets" className="text-teal-800 underline">
-              upload your own
-            </Link>
-            ), then open the{" "}
-            <Link href="/discovery" className="text-teal-800 underline">
-              Discovery Lab
-            </Link>{" "}
-            to run a module on it.
-          </p>
-          <DemoLoader onLoaded={() => counts.reload()} />
-        </Card>
+        <div className="mb-4">
+          <Card title="More demo datasets" id="getting-started">
+            <p className="mb-3 text-sm text-slate-700">
+              {noData ? "No datasets yet. " : ""}Load any bundled dataset, then open it in the{" "}
+              <Link href="/discovery" className="text-teal-800 underline">
+                Discovery Lab
+              </Link>{" "}
+              or{" "}
+              <Link href="/datasets" className="text-teal-800 underline">
+                upload your own
+              </Link>
+              .
+            </p>
+            <DemoLoader onLoaded={() => counts.reload()} />
+          </Card>
+        </div>
       ) : null}
 
       <section aria-label="Counts" className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
