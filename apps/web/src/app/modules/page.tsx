@@ -69,7 +69,7 @@ export default function ModulesPage() {
   return (
     <>
       <PageHeader
-        title="Modules"
+        title="Methods (discovery modules)"
         description={
           mods.data
             ? `${mods.data.items.length} discovery modules. Status is reported by the backend and never inflated: ${MODULE_STATUS_ORDER.filter((k) => summary[k]).map((k) => `${summary[k]} ${k}`).join(", ")}.`

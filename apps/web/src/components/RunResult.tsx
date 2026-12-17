@@ -5,12 +5,15 @@ import { ClaimCard } from "./ClaimCard";
 import { VizGrid } from "./charts/VizRenderer";
 import { Card, Collapsible, EmptyState, JsonView, MetricsTable, Notice, RunStatusBadge } from "./ui";
 import { RUN_STATUS } from "@/lib/status";
+import { Verdict } from "./Verdict";
 
 export function RunResult({ result }: { result: DiscoveryResult }) {
   const claims = result.claims ?? [];
   return (
     <div className="space-y-5">
-      <Card title="Summary" id="result-summary">
+      <Verdict result={result} />
+
+      <Card title="Run details" id="result-summary">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <RunStatusBadge status={result.status} />
           <span className="text-slate-600">
@@ -57,7 +60,7 @@ export function RunResult({ result }: { result: DiscoveryResult }) {
 
       <section aria-labelledby="claims-h">
         <h2 id="claims-h" className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-700">
-          Claims ({claims.length})
+          Claims and their evidence ({claims.length})
         </h2>
         {claims.length ? (
           <div className="space-y-3">
@@ -76,9 +79,9 @@ export function RunResult({ result }: { result: DiscoveryResult }) {
         <VizGrid specs={result.visualizations ?? []} />
       </Card>
 
-      <Card title="Metrics" id="result-metrics">
+      <Collapsible summary="All metrics">
         <MetricsTable metrics={result.metrics ?? {}} />
-      </Card>
+      </Collapsible>
 
       {result.uncertainty?.length ? (
         <Card title="Run-level uncertainty" id="result-uncertainty">
